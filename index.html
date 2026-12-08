@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Běh do vrchu Mosty–Skalka 2026 | HO Mosty</title>
+<meta name="description" content="XXXI. ročník běhu do vrchu Mosty–Skalka, memoriál Milana Podešvy. Pondělí 28. 12. 2026, start v 10:00. Online registrace za 300 Kč do 23. 12.">
+<link rel="icon" href="obrazky/logo-ho-mosty.webp">
+<!-- Náhled při sdílení na Facebooku, WhatsAppu apod. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://homosty.cz/">
+<meta property="og:title" content="Běh do vrchu Mosty–Skalka · 28. 12. 2026">
+<meta property="og:description" content="XXXI. ročník, memoriál Milana Podešvy. Start v 10:00, online registrace za 300 Kč do 23. 12.">
+<meta property="og:image" content="https://homosty.cz/obrazky/spolecna-fotka-bezcu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a1a2b; --night-2:#10263d; --night-3:#173452;
+  --ink:#0f1c27; --muted:#5a6a77; --line:#e2e8ee;
+  --snow:#f4f7fa; --card:#ffffff;
+  --accent:#ff6b2c; --accent-d:#e8541a; --sun:#ffc861; --pine:#2f6b4f;
+  --r:22px; --r-sm:14px;
+  --shadow:0 12px 32px rgba(10,26,43,.09), 0 2px 6px rgba(10,26,43,.05);
+  --shadow-lg:0 24px 60px rgba(10,26,43,.16);
+  --head:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.02;margin:0;letter-spacing:.2px}
+h2{font-size:clamp(36px,5.4vw,60px);font-weight:800;text-transform:uppercase}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--body);letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.lead{font-size:18px;color:var(--muted);max-width:620px}
+section{padding:104px 0}
+.sec-head{display:grid;gap:14px;margin-bottom:44px}
+
+/* Buttons */
+.btn{--bg:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;border:0;background:var(--bg);color:#fff;font:700 16px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;box-shadow:0 10px 24px rgba(255,107,44,.35);white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--accent-d);box-shadow:0 14px 30px rgba(255,107,44,.45)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ghost{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.dark{background:var(--night);box-shadow:0 10px 24px rgba(10,26,43,.25)}
+.btn.dark:hover{background:var(--night-3)}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.big{padding:19px 32px;font-size:17px}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(255,107,44,.55);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,44,.5)}70%{box-shadow:0 0 0 16px rgba(255,107,44,0)}100%{box-shadow:0 0 0 0 rgba(255,107,44,0)}}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s, box-shadow .25s, backdrop-filter .25s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.top.scrolled{background:rgba(10,26,43,.86);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand-badge{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.brand-badge img{width:40px;height:40px;object-fit:contain}
+.brand b{font:800 22px/1 var(--head);letter-spacing:.6px;text-transform:uppercase}
+.brand small{display:block;font:500 12px/1.2 var(--body);opacity:.7;margin-top:3px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{color:rgba(255,255,255,.82);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;transition:color .15s, background .15s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav .btn{padding:12px 20px;font-size:15px;margin-left:10px;color:#fff}
+@media (max-width:960px){.nav a:not(.btn){display:none}}
+@media (max-width:420px){.brand small{display:none}.nav .btn{padding:11px 16px}}
+
+/* Hero */
+.hero{position:relative;min-height:min(100svh,920px);padding:132px 0 0;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 68% 92%, rgba(255,160,80,.45), transparent 60%),
+    radial-gradient(700px 360px at 20% 10%, rgba(80,140,220,.25), transparent 60%),
+    linear-gradient(180deg,#071322 0%, #0d2440 55%, #1b3c60 100%);}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.hero .eyebrow{color:var(--sun)}
+.kicker{font:700 clamp(22px,3vw,32px)/1 var(--head);text-transform:uppercase;letter-spacing:2px;opacity:.9;margin:18px 0 6px}
+.hero h1{font-size:clamp(58px,10vw,124px);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.5px;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+.hero h1 .arrow{display:inline-block;color:var(--accent);font-style:normal;transform:translateY(-.06em);animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translate(0,-.06em)}50%{transform:translate(.08em,-.06em)}}
+.hero .lead{color:rgba(255,255,255,.82);margin-top:22px;font-size:clamp(17px,1.8vw,20px)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
+.pill svg{width:16px;height:16px;color:var(--sun)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cta-note{margin-top:14px;font-size:14px;color:rgba(255,255,255,.7)}
+.cta-note b{color:#fff}
+
+.count{background:rgba(9,22,38,.55);border-radius:28px;padding:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), var(--shadow-lg);backdrop-filter:blur(16px)}
+.count h3{font:700 15px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.digits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.digit{background:rgba(255,255,255,.07);border-radius:16px;padding:16px 6px 12px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.digit b{display:block;font:800 clamp(36px,4.4vw,52px)/1 var(--head);font-variant-numeric:tabular-nums;transition:transform .25s}
+.digit b.tick{animation:tick .35s ease}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.4}100%{transform:none;opacity:1}}
+.digit span{font-size:12px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1px}
+.reg-deadline{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:10px}
+.reg-deadline p{font-size:15px;color:rgba(255,255,255,.85)}
+.reg-deadline b{color:var(--sun)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--sun),var(--accent));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+
+.mountains{position:relative;z-index:2;display:block;width:100%;height:clamp(210px,30vw,430px);margin-top:-40px}
+.mountains .runner{filter:drop-shadow(0 0 8px rgba(255,107,44,.9))}
+
+/* Quick facts */
+.facts{position:relative;z-index:4;margin-top:-56px}
+.facts .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .2s, box-shadow .2s}
+.fact:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff1ea;color:var(--accent);margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.fact small{display:block;font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.fact strong{display:block;font:800 26px/1.1 var(--head);margin:6px 0 6px;text-transform:uppercase}
+.fact p{font-size:14px;color:var(--muted)}
+
+/* Why */
+.why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{position:relative;border-radius:var(--r);padding:28px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.tile .num{font:800 64px/1 var(--head);color:var(--accent);font-style:italic}
+.tile h3{margin:14px 0 8px}
+.tile p{color:var(--muted);font-size:15px}
+.tile.feature{background:linear-gradient(160deg,var(--night) 0%, var(--night-3) 100%);color:#fff}
+.tile.feature p{color:rgba(255,255,255,.75)}
+.tile.feature::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,97,.35),transparent 70%)}
+
+/* Photo band */
+.crew{position:relative;min-height:560px;display:grid;align-items:end;color:#fff;overflow:hidden;padding:0;background:var(--night)}
+.crew img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.crew::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,34,.15) 0%,rgba(7,19,34,.35) 45%,rgba(7,19,34,.92) 100%)}
+.crew .wrap{position:relative;z-index:2;padding:72px 0;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.crew h2{font-size:clamp(44px,7vw,84px);font-style:italic;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.crew p{margin-top:12px;font-size:19px;color:rgba(255,255,255,.88);max-width:560px}
+
+/* Club */
+.club{background:var(--snow)}
+.club-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.club .quote{margin-top:22px;padding:20px 22px;border-left:4px solid var(--accent);background:#fff;border-radius:0 var(--r-sm) var(--r-sm) 0;box-shadow:var(--shadow);font-size:18px;font-style:italic}
+.club-list{display:grid;gap:14px;margin-top:26px}
+.club-item{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:var(--r-sm);background:#fff;box-shadow:var(--shadow)}
+.club-item .ico{margin:0;flex:none}
+.club-item b{display:block;font:800 22px/1.1 var(--head);text-transform:uppercase}
+.club-item p{font-size:15px;color:var(--muted);margin-top:4px}
+.club-item .state{display:inline-block;margin-top:8px;font:700 12px/1 var(--body);padding:6px 10px;border-radius:99px;background:#eaf4ee;color:var(--pine)}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-lg);transition:transform .3s}
+.collage img:nth-child(2){transform:translateY(36px)}
+.collage img:hover{transform:translateY(-6px) rotate(-1deg)}
+.collage img:nth-child(2):hover{transform:translateY(28px) rotate(1deg)}
+.fb{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:14px 20px;border-radius:999px;background:#1877f2;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(24,119,242,.3);transition:transform .18s}
+.fb:hover{transform:translateY(-2px)}
+.fb svg{width:20px;height:20px}
+@media (max-width:1020px){.club-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:760px){.crew{min-height:480px}.crew .wrap{padding:48px 0}}
+
+/* Program */
+.program{background:#fff}
+.prog-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:40px;align-items:start}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:83px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--line),var(--accent),var(--line))}
+.timeline li{display:grid;grid-template-columns:70px 28px 1fr;gap:0 14px;align-items:start;padding:14px 0}
+.timeline time{font:800 22px/1.25 var(--head);text-align:right;font-variant-numeric:tabular-nums}
+.timeline .dot{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--accent);margin:5px auto 0;position:relative;z-index:1}
+.timeline li.key .dot{background:var(--accent);box-shadow:0 0 0 6px rgba(255,107,44,.18)}
+.timeline h3{font-size:22px}
+.timeline p{color:var(--muted);font-size:15px;margin-top:2px}
+.timeline .tag{display:inline-block;margin-left:8px;font:700 11px/1 var(--body);letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;padding:5px 8px;border-radius:99px;vertical-align:3px}
+.route{background:linear-gradient(170deg,#0d2440,#173d63);border-radius:var(--r);padding:28px;color:#fff;box-shadow:var(--shadow-lg);position:sticky;top:96px}
+.route h3{font-size:28px;text-transform:uppercase}
+.route svg{width:100%;height:auto;margin:18px 0 8px}
+.route .ends{display:grid;gap:14px;margin-top:6px}
+.route .end{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:var(--r-sm);background:rgba(255,255,255,.07)}
+.route .end b{display:block;font-size:15px}
+.route .end span{font-size:14px;color:rgba(255,255,255,.72)}
+.route .end .badge{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 15px/1 var(--head);background:rgba(255,255,255,.12)}
+.route .end.finish .badge{background:var(--accent)}
+.route a.map{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:600;color:var(--sun);text-decoration:none}
+.route a.map:hover{text-decoration:underline}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cat{background:var(--card);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.cat header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cat header h3{font-size:30px;text-transform:uppercase}
+.cat header span{font-size:13px;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:11px 16px;border-radius:12px;background:var(--snow);font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px var(--line);transition:all .18s}
+.chip:hover{background:var(--night);color:#fff;box-shadow:none;transform:translateY(-2px)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:var(--r);background:#fff7f2;box-shadow:inset 0 0 0 1px #ffe2d3}
+.rule svg{flex:none;width:24px;height:24px;color:var(--accent);margin-top:2px}
+.rule p{font-size:15px}
+
+/* Pricing */
+.pricing{background:linear-gradient(180deg,#fff 0%, var(--snow) 100%)}
+.price-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;align-items:stretch}
+.price{position:relative;background:var(--card);border-radius:var(--r);padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.price small{font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.price .amount{font:800 64px/1 var(--head)}
+.price .amount sub{font-size:26px;vertical-align:baseline;margin-left:4px;font-weight:700}
+.price p{color:var(--muted);font-size:15px}
+.price.best{background:linear-gradient(160deg,var(--night),var(--night-3));color:#fff;box-shadow:var(--shadow-lg);transform:translateY(-8px)}
+.price.best small{color:var(--sun)}
+.price.best p{color:rgba(255,255,255,.75)}
+.ribbon{position:absolute;top:-14px;right:22px;background:var(--accent);color:#fff;font:700 13px/1 var(--body);padding:9px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(255,107,44,.4)}
+.account{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 16px;border-radius:var(--r-sm);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.account code{font:700 18px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px}
+.account button{border:0;border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);font:700 13px/1 var(--body);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.account button svg{width:15px;height:15px}
+.price .btn{margin-top:auto}
+.incl{margin-top:26px;background:var(--card);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:20px 34px;align-items:center}
+.incl h3{font-size:28px;text-transform:uppercase}
+.incl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px}
+.incl li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.incl li svg{flex:none;width:22px;height:22px;color:var(--pine)}
+
+/* Results */
+.results .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.res{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:190px;padding:26px;border-radius:var(--r);text-decoration:none;background:var(--card);box-shadow:var(--shadow);transition:transform .2s, box-shadow .2s}
+.res:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.res .yr{font:800 72px/.9 var(--head);font-style:italic;color:var(--night)}
+.res .yr em{font-style:normal;color:var(--accent)}
+.res span{display:flex;align-items:center;justify-content:space-between;font-weight:600;color:var(--muted)}
+.res span svg{width:22px;height:22px;color:var(--accent);transition:transform .2s}
+.res:hover span svg{transform:translateX(4px)}
+.res.next{background:repeating-linear-gradient(135deg,#fff,#fff 12px,#f6f8fa 12px,#f6f8fa 24px);box-shadow:inset 0 0 0 2px dashed var(--line)}
+.res.next{border:2px dashed #d3dbe3;box-shadow:none}
+.res.next .yr{color:#c4ced8}
+
+/* Partners */
+.partners{background:#fff}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.logo{position:relative;aspect-ratio:3/2;border-radius:var(--r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .2s, transform .2s}
+.logo img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .25s, opacity .25s}
+.logo:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.logo:hover img{filter:none;opacity:1}
+.partner-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:26px 28px;border-radius:var(--r);background:var(--snow)}
+.partner-cta p{font-size:17px}
+.partner-cta b{font-family:var(--head);font-size:24px;text-transform:uppercase;display:block}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq details{background:var(--card);border-radius:var(--r-sm);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:20px 22px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--snow);font:700 22px/1 var(--body);color:var(--accent);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--accent);color:#fff}
+.faq details p{padding:0 22px 20px;color:var(--muted)}
+
+/* Final CTA */
+.final{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(180deg,#0d2440,#071322)}
+.final::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:radial-gradient(closest-side,rgba(255,150,70,.35),transparent)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(44px,8vw,96px);font-style:italic}
+.final p{color:rgba(255,255,255,.8);font-size:19px;margin:18px auto 30px;max-width:560px}
+.final .cta-row{justify-content:center}
+
+/* Footer */
+footer{background:#071322;color:rgba(255,255,255,.72);padding:56px 0 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font:700 18px/1 var(--head);text-transform:uppercase;letter-spacing:1px;margin:0 0 14px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:22px;font-size:13px;opacity:.7}
+
+/* Sticky mobile CTA */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(10,26,43,.94);backdrop-filter:blur(12px);color:#fff;box-shadow:var(--shadow-lg);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sticky.show{transform:none}
+.sticky small{display:block;font-size:12px;opacity:.7}
+.sticky b{font-size:15px}
+.sticky .btn{padding:13px 18px;font-size:15px}
+@media (max-width:760px){.sticky{display:flex}}
+
+/* Toast */
+.toast{position:fixed;left:50%;top:88px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--night);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:var(--shadow-lg);transition:all .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Reveal */
+/* Skryté prvky se schovávají jen tehdy, když běží skripty – v náhledu bez skriptů je vidět vše */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+/* Místo pro obrázek, než se načte (nebo když chybí internet) */
+.crew img,.collage img{background:#1b3656;color:transparent}
+.logo img{color:transparent}
+
+/* Responsive */
+@media (max-width:1020px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .count{max-width:520px}
+  .facts .grid,.why .grid{grid-template-columns:repeat(2,1fr)}
+  .prog-grid,.faq-grid{grid-template-columns:1fr}
+  .route{position:static}
+  .price-grid{grid-template-columns:1fr 1fr}
+  .price.best{grid-column:1/-1;transform:none}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .incl{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  section{padding:72px 0}
+  .hero{padding-top:108px}
+  .mountains{margin-top:-10px}
+  .facts{margin-top:-12px}
+  .cat-grid,.rules,.results .grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .incl ul{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  footer{padding-bottom:110px}
+  .timeline::before{left:69px}
+  .timeline li{grid-template-columns:56px 28px 1fr;gap:0 10px}
+  .timeline time{font-size:19px}
+}
+@media (max-width:480px){
+  .facts .grid,.why .grid{grid-template-columns:1fr;gap:12px}
+  .fact{display:grid;grid-template-columns:46px 1fr;gap:0 16px;padding:18px 20px;align-items:center}
+  .fact .ico{grid-row:span 3;margin:0}
+  .fact strong{font-size:23px;margin:2px 0}
+  .tile{padding:22px 24px}
+  .tile .num{font-size:48px}
+  .tile h3{margin-top:8px}
+  .logos{grid-template-columns:repeat(3,1fr);gap:10px}
+  .logo img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+  .cta-row .btn{width:100%}
+  .count{padding:20px}
+  .digits{gap:8px}
+  .account code{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HLAVIČKA ============ -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-badge"><img src="obrazky/logo-ho-mosty.webp" alt="Logo HO Mosty"></span>
+      <span><b>HO Mosty</b><small>Běh do vrchu Mosty–Skalka</small></span>
+    </a>
+    <nav class="nav" aria-label="Hlavní menu">
+      <a href="#program">Program</a>
+      <a href="#kategorie">Kategorie</a>
+      <a href="#startovne">Startovné</a>
+      <a href="#vysledky">Výsledky</a>
+      <a href="#oddil">Oddíl</a>
+      <a href="#partneri">Partneři</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrace</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ÚVOD ============ -->
+<section class="hero" id="uvod" style="padding-bottom:0">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">XXXI. ročník · Memoriál Milana Podešvy</span>
+      <p class="kicker">Běh do vrchu</p>
+      <h1>Mosty <span class="arrow">→</span> Skalka</h1>
+      <p class="lead">Zakonči rok pořádným výběhem. Start v&nbsp;Mostech u&nbsp;Jablunkova, cíl u&nbsp;horské chaty Skalka – a&nbsp;nahoře na tebe čeká teplý čaj a&nbsp;polévka.</p>
+      <div class="pills">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pondělí 28.&nbsp;12.&nbsp;2026</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Start v 10:00</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Mosty u Jablunkova</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn big pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">
+          Chci běžet – registrace
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn big ghost" type="button" data-ics>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+          Uložit do kalendáře
+        </button>
+      </div>
+      <p class="cta-note">Online jen <b>300 Kč</b> (registrace a platba do 23.&nbsp;12.) · na místě 400 Kč</p>
+    </div>
+
+    <aside class="count" aria-live="polite">
+      <h3 id="count-title">Do startu zbývá</h3>
+      <div class="digits">
+        <div class="digit"><b data-d>--</b><span>dní</span></div>
+        <div class="digit"><b data-h>--</b><span>hodin</span></div>
+        <div class="digit"><b data-m>--</b><span>minut</span></div>
+        <div class="digit"><b data-s>--</b><span>sekund</span></div>
+      </div>
+      <div class="reg-deadline">
+        <p id="reg-text">Online registrace se zvýhodněným startovným končí <b>23.&nbsp;12.&nbsp;2026</b>.</p>
+        <div class="bar" aria-hidden="true"><i id="reg-bar"></i></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Hory s trasou: start Mosty → cíl Skalka -->
+  <svg class="mountains" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="mBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4c72"/><stop offset="1" stop-color="#1b3656"/></linearGradient>
+      <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173150"/><stop offset="1" stop-color="#0f243d"/></linearGradient>
+      <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#ffc861"/><stop offset="1" stop-color="#ff6b2c"/></linearGradient>
+    </defs>
+    <path fill="url(#mBack)" d="M0 290 L110 225 L210 255 L350 150 L470 215 L590 170 L720 235 L860 115 L1000 205 L1120 150 L1260 225 L1440 170 V430 H0Z"/>
+    <path fill="#e9f0f7" opacity=".85" d="M350 150 L322 171 L338 168 L350 178 L362 166 L380 172Z M860 115 L828 140 L846 136 L860 148 L874 134 L893 140Z M1120 150 L1096 168 L1110 166 L1121 175 L1133 165 L1146 168Z"/>
+    <path fill="url(#mMid)" d="M0 345 L150 285 L300 325 L450 240 L560 290 L700 215 L830 285 L990 190 L1110 262 L1250 225 L1440 290 V430 H0Z"/>
+    <path fill="#f4f7fa" opacity=".95" d="M990 190 L960 214 L978 210 L991 222 L1004 209 L1022 214Z M700 215 L676 234 L690 231 L701 240 L712 230 L726 233Z"/>
+    <path fill="#f4f7fa" d="M0 395 Q 360 352 720 386 T 1440 368 V430 H0Z"/>
+    <!-- trasa -->
+    <path id="trailPath" d="M420 364 C 520 352, 600 332, 680 318 S 800 290, 850 262 S 940 214, 990 192" fill="none" stroke="url(#trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+    <circle class="runner" r="7" fill="#ff6b2c">
+      <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#trailPath"/></animateMotion>
+    </circle>
+    <!-- vlajka v cíli -->
+    <g transform="translate(990 192)">
+      <line x1="0" y1="0" x2="0" y2="-46" stroke="#fff" stroke-width="3"/>
+      <path d="M0 -46 L30 -38 L0 -29Z" fill="#ff6b2c"><animate attributeName="d" dur="1.6s" repeatCount="indefinite" values="M0 -46 L30 -38 L0 -29Z;M0 -46 L27 -36 L0 -29Z;M0 -46 L30 -38 L0 -29Z"/></path>
+      <text x="0" y="-58" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="1">CÍL · SKALKA</text>
+    </g>
+    <g transform="translate(420 364)">
+      <circle r="8" fill="#ffc861"/>
+      <text x="0" y="-20" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" letter-spacing="1">START · MOSTY</text>
+    </g>
+  </svg>
+</section>
+
+<!-- ============ RYCHLÉ INFO ============ -->
+<div class="facts">
+  <div class="wrap grid">
+    <article class="fact reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <small>Kdy</small><strong>28. prosince</strong><p>Start v 10:00, prezentace od 7:45</p>
+    </article>
+    <article class="fact reveal d1">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></div>
+      <small>Kudy</small><strong>Mosty → Skalka</strong><p>Přesné místo startu upřesní pořadatelé</p>
+    </article>
+    <article class="fact reveal d2">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></div>
+      <small>Startovné</small><strong>300 Kč online</strong><p>Na místě 400 Kč · ze zahraničí 15 €</p>
+    </article>
+    <article class="fact reveal d3">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg></div>
+      <small>V cíli</small><strong>Polévka a čaj</strong><p>Vyhlášení v 11:00 na chatě Skalka</p>
+    </article>
+  </div>
+</div>
+
+<!-- ============ PROČ BĚŽET ============ -->
+<section class="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Proč nevynechat</span>
+      <h2>Poslední kopec roku.<br>Ten nejlepší.</h2>
+    </div>
+    <div class="grid">
+      <article class="tile feature reveal">
+        <div class="num">31.</div>
+        <h3>ročník tradice</h3>
+        <p>Běh mezi svátky, který k Mostům patří už přes třicet let. Přidej se k jeho příběhu.</p>
+      </article>
+      <article class="tile reveal d1">
+        <div class="num">10</div>
+        <h3>kategorií pro každý věk</h3>
+        <p>Od juniorů do 18 let až po kategorii 60+. Ženy a muži zvlášť.</p>
+      </article>
+      <article class="tile reveal d2">
+        <div class="num">9:00</div>
+        <h3>vývoz věcí nahoru</h3>
+        <p>Šatny a sprchy v nově zrekonstruované sokolovně. Věci ti vyvezeme až na Skalku.</p>
+      </article>
+      <article class="tile reveal d3">
+        <div class="num">♥</div>
+        <h3>odměna v cíli</h3>
+        <p>Upomínkový předmět s logem běhu, polévka a nápoj dle výběru na chatě Skalka.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOTKA – PARTA ============ -->
+<section class="crew">
+  <img loading="lazy" src="obrazky/spolecna-fotka-bezcu.jpg" alt="Společná fotka běžců na zasněženém kopci">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--sun)">Atmosféra</span>
+      <h2 style="margin-top:12px">Přidej se k partě</h2>
+      <p>Každý rok mezi svátky vyběhne do kopce pořádná skupina lidí. Letos na fotce můžeš být i ty.</p>
+    </div>
+    <a class="btn big reveal d1" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Jdu do toho</a>
+  </div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Závodní den</span>
+      <h2>Program 28. 12.</h2>
+      <p class="lead">Prezentace probíhá v sokolovně TJ Sokol Mosty u Jablunkova, kde najdeš i šatny a sprchy.</p>
+    </div>
+    <div class="prog-grid">
+      <ol class="timeline reveal">
+        <li><time>7:45</time><span class="dot"></span><div><h3>Prezentace – registrovaní</h3><p>7:45–9:30 v sokolovně. Startovní číslo už máš připravené se jménem.</p></div></li>
+        <li><time>7:45</time><span class="dot"></span><div><h3>Prezentace – na místě</h3><p>7:45–9:00 pro ty, kdo se neregistrovali online.</p></div></li>
+        <li><time>9:00</time><span class="dot"></span><div><h3>Vývoz věcí na Skalku</h3><p>Odevzdej tašku s věcmi a v cíli na tebe počká.</p></div></li>
+        <li class="key"><time>10:00</time><span class="dot"></span><div><h3>Start závodu <span class="tag">Jde se na to</span></h3><p>Z Mostů u Jablunkova – přesné místo startu sdělí pořadatelé.</p></div></li>
+        <li><time>11:00</time><span class="dot"></span><div><h3>Vyhlášení výsledků</h3><p>11:00–11:30 na chatě Skalka, s polévkou a teplým čajem.</p></div></li>
+      </ol>
+
+      <aside class="route reveal d1">
+        <h3>Trasa</h3>
+        <svg viewBox="0 0 400 150" aria-hidden="true">
+          <path d="M0 150 L0 125 C 70 120, 110 100, 170 92 S 280 60, 330 34 L 400 20 V150Z" fill="rgba(255,255,255,.08)"/>
+          <path d="M14 124 C 70 120, 110 100, 170 92 S 280 60, 330 34" fill="none" stroke="#ff6b2c" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="14" cy="124" r="7" fill="#ffc861"/>
+          <circle cx="330" cy="34" r="8" fill="#ff6b2c"/><circle cx="330" cy="34" r="15" fill="none" stroke="#ff6b2c" stroke-opacity=".4" stroke-width="2"><animate attributeName="r" values="9;20;9" dur="2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/></circle>
+        </svg>
+        <div class="ends">
+          <div class="end"><span class="badge">S</span><div><b>Start – Mosty u Jablunkova</b><span>Prezentace v sokolovně TJ Sokol</span><br><a class="map" href="https://www.google.com/maps/search/?api=1&query=Sokolovna+Mosty+u+Jablunkova" target="_blank" rel="noopener">Otevřít v mapě →</a></div></div>
+          <div class="end finish"><span class="badge">C</span><div><b>Cíl – horská chata Skalka</b><span>Občerstvení, teplý čaj a polévka</span><br><a class="map" href="https://www.google.com/maps/search/?api=1&query=Horsk%C3%A1+chata+Skalka+Mosty+u+Jablunkova" target="_blank" rel="noopener">Otevřít v mapě →</a></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KATEGORIE ============ -->
+<section id="kategorie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kategorie a pravidla</span>
+      <h2>Najdi svou kategorii</h2>
+    </div>
+    <div class="cat-grid">
+      <article class="cat reveal">
+        <header><h3>Ženy</h3><span>věk v letech</span></header>
+        <div class="chips"><span class="chip">Juniorky do 18</span><span class="chip">18–40</span><span class="chip">40–50</span><span class="chip">50–60</span><span class="chip">60 a více</span></div>
+      </article>
+      <article class="cat reveal d1">
+        <header><h3>Muži</h3><span>věk v letech</span></header>
+        <div class="chips"><span class="chip">Junioři do 18</span><span class="chip">18–40</span><span class="chip">40–50</span><span class="chip">50–60</span><span class="chip">60 a více</span></div>
+      </article>
+    </div>
+    <div class="rules">
+      <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><p>Kategorie se otevře, když v ní startují <b>alespoň 3 běžci</b>.</p></div>
+      <div class="rule reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 11h8M12 17v3"/></svg><p>Startovní číslo s čipem měj <b>viditelně na hrudi</b>, jinak se čas nezapíše.</p></div>
+      <div class="rule reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3l3 18M17 3l-3 18"/></svg><p>Běžecké hole smí jen kategorie <b>60 a více</b>. Ostatním jsou zakázané.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STARTOVNÉ ============ -->
+<section class="pricing" id="startovne">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Startovné</span>
+      <h2>Registruj se včas a ušetři</h2>
+    </div>
+    <div class="price-grid">
+      <article class="price best reveal">
+        <span class="ribbon">Ušetříš 100 Kč</span>
+        <small>Online registrace</small>
+        <div class="amount">300<sub>Kč</sub></div>
+        <p>Registrace i platba do <b style="color:#fff">23.&nbsp;12.&nbsp;2026</b>. Do poznámky k platbě napiš své jméno.</p>
+        <div class="account">
+          <code id="acc">5663804053/0800</code>
+          <button type="button" data-copy="5663804053/0800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Kopírovat</button>
+        </div>
+        <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrovat se online</a>
+      </article>
+      <article class="price reveal d1">
+        <small>Na místě</small>
+        <div class="amount">400<sub>Kč</sub></div>
+        <p>Prezentace v den závodu 7:45–9:00 v sokolovně.</p>
+      </article>
+      <article class="price reveal d2">
+        <small>Zahraniční účastníci</small>
+        <div class="amount">15<sub>€</sub></div>
+        <p>Možnost zaplatit startovné v eurech přímo na místě.</p>
+      </article>
+    </div>
+    <div class="incl reveal">
+      <h3>V ceně<br>startovného</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Startovní číslo se jménem (pro registrované)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Upomínkový předmět s logem běhu</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Polévka a nápoj dle výběru na chatě Skalka</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Výsledky zaslané e-mailem</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VÝSLEDKY ============ -->
+<section class="results" id="vysledky">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Archiv</span>
+      <h2>Jak se běželo minule</h2>
+    </div>
+    <div class="grid">
+      <a class="res reveal" href="vysledky/vysledky-2025.pdf" target="_blank" rel="noopener">
+        <div class="yr">20<em>25</em></div>
+        <span>XXX. ročník · výsledky (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="res reveal d1" href="vysledky/vysledky-2023.pdf" target="_blank" rel="noopener">
+        <div class="yr">20<em>23</em></div>
+        <span>XXVIII. ročník · výsledky (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="res next reveal d2">
+        <div class="yr">2026</div>
+        <span>Tady budeš i ty. Výsledky po závodě.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ODDÍL ============ -->
+<section class="club" id="oddil">
+  <div class="wrap club-grid">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <span class="eyebrow">Kdo jsme</span>
+        <h2>Horolezecký oddíl Mosty</h2>
+      </div>
+      <p class="quote reveal">„Jsme parta milovníků celoročního pohybu na horách – ale i pobytu v&nbsp;příjemné hospůdce, která se nebere příliš vážně.“</p>
+      <div class="club-list">
+        <div class="club-item reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M11 15l-1-5 4-2 3 3M6 11l4-1"/></svg></div>
+          <div><b>Horolezčata</b><p>Lezecký kroužek pro děti. Sezónu zakončujeme tradičními závody a občas dorazí i&nbsp;návštěva z&nbsp;Horské služby.</p><span class="state">Na letošní rok je kapacita naplněná</span></div>
+        </div>
+        <div class="club-item reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></div>
+          <div><b>Běh do vrchu Mosty–Skalka</b><p>Memoriál Milana Podešvy, který pořádáme už po jednatřicáté.</p></div>
+        </div>
+      </div>
+      <a class="fb reveal" href="https://www.facebook.com/profile.php?id=100057533564443" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2C16.4 2.1 15.3 2 14.2 2 11.5 2 10 3.6 10 6.4v2.1H7V12h3v10h4V12h2.9l.5-3.5z"/></svg>
+        Sleduj nás na Facebooku
+      </a>
+    </div>
+    <div class="collage reveal d1">
+      <img loading="lazy" src="obrazky/horolezcata-1.jpg" alt="Dítě leze na lezecké stěně">
+      <img loading="lazy" src="obrazky/horolezcata-2.jpg" alt="Lezení na stěně s jištěním">
+      <img loading="lazy" src="obrazky/horolezcata-3.jpg" alt="Horolezčata na lezecké stěně">
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNEŘI ============ -->
+<section class="partners" id="partneri">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Partneři</span>
+      <h2>Děkujeme, že běh podporujete</h2>
+    </div>
+    <div class="logos reveal">
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/santa-clinic.jpg" alt="Santa Clinic"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/moravia-steel.png" alt="Moravia Steel"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/obec-mosty.png" alt="Obec Mosty u Jablunkova"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/chata-skalka.jpg" alt="Horská chata Skalka"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/tj-sokol-mosty.jpg" alt="TJ Sokol Mosty u Jablunkova"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/horalka.jpg" alt="Horalka"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/penzion-na-kamyncu.jpg" alt="Penzion Na Kamyncu"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/maflex.png" alt="MAFLEX-CZ"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/hotel-grun.png" alt="Hotel Grůň"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/celenky-od-hanky.jpg" alt="Čelenky od Hanky"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/masaze.jpg" alt="Partner běhu"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/lekarna-avena.png" alt="Lékárna Avena Jablunkov"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/vitalplast.png" alt="Vitalplast"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/vinogalerie.png" alt="Vinogalerie"></div>
+      <div class="logo"><img loading="lazy" src="obrazky/partneri/anywhere.jpg" alt="AN.YWHERE"></div>
+    </div>
+    <div class="partner-cta reveal">
+      <p><b>Chcete běh podpořit?</b>Vaše logo uvidí všichni závodníci i fanoušci.</p>
+      <a class="btn dark" href="mailto:homosty@centrum.cz?subject=Partnerstv%C3%AD%20b%C4%9Bhu%20Mosty%E2%80%93Skalka">Napište nám</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ČASTÉ OTÁZKY ============ -->
+<section class="faq" id="otazky">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Časté otázky</span>
+      <h2>Na co se běžci ptají</h2>
+      <p class="lead">Nenašel jsi odpověď? Napiš na <a href="mailto:homosty@centrum.cz">homosty@centrum.cz</a> nebo zavolej <a href="tel:+420728240830">728&nbsp;240&nbsp;830</a>.</p>
+    </div>
+    <div class="reveal d1">
+      <details open><summary>Do kdy se musím registrovat?</summary><p>Online registraci i platbu je potřeba stihnout do 23. 12. 2026 – pak platí zvýhodněných 300 Kč. Později se můžeš přihlásit na místě v den závodu (7:45–9:00) za 400 Kč.</p></details>
+      <details><summary>Jak zaplatím startovné?</summary><p>Převodem na účet 5663804053/0800, do poznámky napiš své jméno. Zahraniční účastníci mohou zaplatit na místě 15 €.</p></details>
+      <details><summary>Kde se převléknu a osprchuji?</summary><p>V nově zrekonstruované sokolovně TJ Sokol Mosty u Jablunkova, kde probíhá i prezentace. Jsou tam šatny i sprchy.</p></details>
+      <details><summary>Jak se dostanou moje věci do cíle?</summary><p>V 9:00 vyvážíme věci běžců na Skalku. Stačí je odevzdat při prezentaci.</p></details>
+      <details><summary>Můžu běžet s holemi?</summary><p>Jen pokud ti je 60 a více let. V ostatních kategoriích jsou hole zakázané.</p></details>
+      <details><summary>Kdy a jak se dozvím výsledky?</summary><p>Vyhlášení je v 11:00–11:30 na chatě Skalka a výsledky ti pošleme e-mailem.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZÁVĚREČNÁ VÝZVA ============ -->
+<section class="final">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--sun)">28. 12. 2026 · 10:00</span>
+    <h2 style="margin-top:14px">Uvidíme se na startu!</h2>
+    <p>Vezmi s sebou kamaráda – nahoru se to běží líp ve dvou.</p>
+    <div class="cta-row">
+      <a class="btn big pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrovat se</a>
+      <button class="btn big ghost" type="button" data-share>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Pozvat kamaráda
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATIČKA ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#"><span class="brand-badge"><img src="obrazky/logo-ho-mosty.webp" alt=""></span><span><b>HO Mosty</b><small>Běh do vrchu Mosty–Skalka</small></span></a>
+      <p style="margin-top:16px;max-width:340px">Memoriál Milana Podešvy. Tradiční běh do vrchu mezi svátky, letos už XXXI. ročník.</p>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <ul>
+        <li>Mosty u Jablunkova čp. 700, 739 98</li>
+        <li><a href="tel:+420728240830">+420 728 240 830</a></li>
+        <li><a href="mailto:homosty@centrum.cz">homosty@centrum.cz</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100057533564443" target="_blank" rel="noopener">Facebook HO Mosty</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Rychlé odkazy</h4>
+      <ul>
+        <li><a href="#program">Program závodu</a></li>
+        <li><a href="#startovne">Startovné a platba</a></li>
+        <li><a href="#vysledky">Výsledky</a></li>
+        <li><a href="#otazky">Časté otázky</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 HO Mosty</p>
+  </div>
+</footer>
+
+<!-- Plovoucí tlačítko na mobilu -->
+<div class="sticky" id="sticky">
+  <div><b>300 Kč online</b><small id="sticky-sub">registrace do 23. 12.</small></div>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrovat</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const START = new Date('2026-12-28T10:00:00+01:00');
+  const REG_END = new Date('2026-12-23T23:59:59+01:00');
+  const REG_OPEN = new Date('2026-11-01T00:00:00+01:00'); // jen pro ukazatel průběhu
+  const $ = s => document.querySelector(s);
+  const pad = n => String(n).padStart(2,'0');
+
+  /* Odpočet */
+  const els = {d:$('[data-d]'),h:$('[data-h]'),m:$('[data-m]'),s:$('[data-s]')};
+  function set(el,v){ if(el.textContent!==v){ el.textContent=v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } }
+  function dny(n){ return n===1?'den':(n>=2&&n<=4?'dny':'dní'); }
+  function tick(){
+    const now = new Date();
+    let diff = Math.max(0, START - now);
+    const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+    set(els.d, pad(d)); set(els.h, pad(h)); set(els.m, pad(m)); set(els.s, pad(s));
+    if(diff===0){ $('#count-title').textContent = now - START < 3*36e5 ? 'Závod právě běží – drž palce!' : 'Děkujeme všem běžcům!'; }
+
+    const regText = $('#reg-text'), sub = $('#sticky-sub');
+    if(now < REG_END){
+      const left = Math.floor((REG_END - now)/864e5);
+      const kdy = left===0 ? 'dnes' : left===1 ? 'zítra' : 'za '+left+' '+dny(left);
+      regText.innerHTML = 'Zvýhodněná online registrace končí <b>'+kdy+'</b> (23.&nbsp;12.). Neodkládej to!';
+      sub.textContent = left===0 ? 'registrace končí dnes' : 'registrace končí '+kdy;
+      const p = Math.min(100, Math.max(4, (now-REG_OPEN)/(REG_END-REG_OPEN)*100));
+      $('#reg-bar').style.width = p+'%';
+    } else if(now < START){
+      regText.innerHTML = 'Online registrace skončila. Přihlásit se můžeš <b>na místě</b> 28.&nbsp;12. od 7:45 (400&nbsp;Kč).';
+      sub.textContent = 'přihláška na místě 400 Kč';
+      $('#reg-bar').style.width = '100%';
+    } else {
+      regText.textContent = 'Výsledky zveřejníme brzy po závodě.';
+      $('#reg-bar').style.width = '100%';
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* Hlavička a plovoucí tlačítko */
+  const top = $('#top'), sticky = $('#sticky'), hero = $('#uvod');
+  function onScroll(){
+    top.classList.toggle('scrolled', scrollY > 30);
+    sticky.classList.toggle('show', scrollY > hero.offsetHeight - 200);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Postupné zobrazování */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'}) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* Oznámení */
+  const toast = $('#toast'); let tt;
+  function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove('show'), 2400); }
+
+  /* Kopírování čísla účtu */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); say('Číslo účtu zkopírováno ✓'); }
+    catch(e){ say('Číslo účtu: '+b.dataset.copy); }
+  }));
+
+  /* Uložit do kalendáře (.ics) */
+  document.querySelectorAll('[data-ics]').forEach(b => b.addEventListener('click', () => {
+    const ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HO Mosty//Beh Mosty-Skalka//CS','BEGIN:VEVENT',
+      'UID:beh-mosty-skalka-2026@homosty.cz','DTSTAMP:20261201T000000Z',
+      'DTSTART:20261228T064500Z','DTEND:20261228T103000Z',
+      'SUMMARY:Běh do vrchu Mosty–Skalka (start 10:00)',
+      'LOCATION:Sokolovna TJ Sokol Mosty u Jablunkova',
+      'DESCRIPTION:XXXI. ročník\\, memoriál Milana Podešvy. Prezentace 7:45–9:30\\, start 10:00\\, vyhlášení 11:00 na chatě Skalka. https://homosty.cz',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+    a.download = 'beh-mosty-skalka-2026.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    say('Termín se ukládá do kalendáře');
+  }));
+
+  /* Pozvat kamaráda */
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const data = {title:'Běh do vrchu Mosty–Skalka', text:'Poběž se mnou 28. 12. z Mostů na Skalku! Online registrace za 300 Kč do 23. 12.', url:'https://homosty.cz'};
+    if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+    else { try{ await navigator.clipboard.writeText(data.text+' '+data.url); say('Pozvánka zkopírována – pošli ji kamarádovi'); }catch(e){ say(data.url); } }
+  }));
+
+  /* Sněžení */
+  const cv = $('#snow'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, flakes = [], running = true;
+  function size(){ const r = devicePixelRatio || 1; W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W*r; cv.height = H*r; ctx.setTransform(r,0,0,r,0,0); }
+  function make(n){ flakes = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.2+.6, v:Math.random()*.6+.25, w:Math.random()*Math.PI*2, o:Math.random()*.5+.35})); }
+  function draw(){
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y += f.v; f.w += .01; f.x += Math.sin(f.w)*.35;
+      if(f.y > H+5){ f.y = -5; f.x = Math.random()*W; }
+      ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  size(); make(W < 600 ? 60 : 130);
+  if(!reduce){ draw(); }
+  addEventListener('resize', () => { size(); make(W < 600 ? 60 : 130); });
+  document.addEventListener('visibilitychange', () => { running = !document.hidden && !reduce; if(running) draw(); });
+})();
+</script>
+</body>
+</html>

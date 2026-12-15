@@ -659,6 +659,25 @@ footer .brand{color:var(--night)}
 footer .brand small{opacity:.65}
 footer .brand-badge{box-shadow:0 4px 14px rgba(0,0,0,.12)}
 footer .copy{border-top-color:rgba(0,0,0,.08)}
+
+/* ===== PARTNEŘI PODLE ROČNÍKŮ ===== */
+.roky{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px 6px}
+.roky[hidden],.sponzori[hidden]{display:none}
+.roky button{border:0;cursor:pointer;padding:12px 20px 11px;background:var(--snow);color:#4f565e;font:800 italic 20px/1 var(--head);letter-spacing:.6px;transform:skewX(-14deg);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .15s,color .15s}
+.roky button:hover{background:#ffe6d8;color:var(--night)}
+.roky button[aria-pressed="true"]{background:var(--accent);color:var(--night);box-shadow:5px 5px 0 var(--sun)}
+.roky button:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+.roky button small{font:700 12px/1 var(--body);letter-spacing:.3px;margin-left:8px}
+.sponzori + .sponzori{margin-top:34px}
+.js .sponzori + .sponzori{margin-top:0}
+.sp-rok{margin:0 0 16px;font:700 18px/1.3 var(--body);color:#4f565e}
+.sp-rok b{color:var(--accent-d)}
+/* letošní loga barevně, starší ročníky tlumeně */
+.sponzori:not(.minuly) .logo img{filter:none;opacity:1}
+.logo.plna img{inset:0;width:100%;height:100%;object-fit:cover}
+.logo.text{display:grid;place-items:center;padding:12px;text-align:center}
+.logo.text span{font:900 italic clamp(19px,2.1vw,28px)/1.05 var(--head);letter-spacing:.4px;color:#16191d}
+.minuly .logo.text span{color:#6b727a}
 </style>
 </head>
 <body>
@@ -1020,22 +1039,69 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
       <span class="eyebrow">Partneři</span>
       <h2>Děkujeme, že běh <span class="hl">podporujete</span></h2>
     </div>
-    <div class="logos reveal">
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/santa-clinic.jpg" alt="Santa Clinic"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/moravia-steel.png" alt="Moravia Steel"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/obec-mosty.png" alt="Obec Mosty u Jablunkova"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/chata-skalka.jpg" alt="Horská chata Skalka"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/tj-sokol-mosty.jpg" alt="TJ Sokol Mosty u Jablunkova"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/horalka.jpg" alt="Horalka"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/penzion-na-kamyncu.jpg" alt="Penzion Na Kamyncu"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/maflex.png" alt="MAFLEX-CZ"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/hotel-grun.png" alt="Hotel Grůň"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/celenky-od-hanky.jpg" alt="Čelenky od Hanky"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/masaze.jpg" alt="Partner běhu"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/lekarna-avena.png" alt="Lékárna Avena Jablunkov"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/vitalplast.png" alt="Vitalplast"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/vinogalerie.png" alt="Vinogalerie"></div>
-      <div class="logo"><img loading="lazy" src="obrazky/partneri/anywhere.jpg" alt="AN.YWHERE"></div>
+    <!-- Každý ročník má svůj blok. Nový rok = zkopírovat blok nahoru a změnit data-rok; stránka sama ukáže nejnovější. -->
+    <div class="roky" id="roky" role="group" aria-label="Partneři podle ročníku" hidden></div>
+    <div class="sponzori" data-rok="2026">
+      <h3 class="sp-rok"><b>2026</b> XXXI. ročník</h3>
+      <div class="logos">
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/obec-mosty.png" alt="Obec Mosty u Jablunkova"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/chata-skalka.jpg" alt="Horská chata Skalka"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/tj-sokol-mosty.jpg" alt="TJ Sokol Mosty u Jablunkova"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/horalka.jpg" alt="Horalka"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/penzion-na-kamyncu.jpg" alt="Penzion Na Kamyncu"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/maflex.png" alt="MAFLEX-CZ"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/hotel-grun.png" alt="Hotel Grůň"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/celenky-od-hanky.jpg" alt="Čelenky od Hanky"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/masaze.jpg" alt="Mgr. Magdalena Podešva – masáže a fyzioterapie"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/vitalplast.png" alt="Vitalplast"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/anywhere.jpg" alt="AN.YWHERE"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/pivovar-vrsky.png" alt="Pivovar Vŕšky"></div>
+        <div class="logo plna"><img loading="lazy" src="obrazky/partneri/ad-gym.jpg" alt="AD Gym"></div>
+        <div class="logo plna"><img loading="lazy" src="obrazky/partneri/telf-logo.png" alt="Telf"></div>
+        <div class="logo plna"><img loading="lazy" src="obrazky/partneri/malina-ski-school.jpg" alt="Malina Ski School"></div>
+        <div class="logo plna"><img loading="lazy" src="obrazky/partneri/salon-ingrid.jpg" alt="Salon Ingrid – kosmetika, make-up"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/lekarna-avena.png" alt="Lékárna Avena Jablunkov"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/vinogalerie.png" alt="Vinogalerie"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/santa-clinic.jpg" alt="Santa Clinic"></div>
+      </div>
+    </div>
+    <div class="sponzori" data-rok="2024">
+      <h3 class="sp-rok"><b>2024</b> XXIX. ročník</h3>
+      <div class="logos">
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/santa-clinic.jpg" alt="Santa Clinic"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/moravia-steel.png" alt="Moravia Steel"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/obec-mosty.png" alt="Obec Mosty u Jablunkova"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/chata-skalka.jpg" alt="Horská chata Skalka"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/tj-sokol-mosty.jpg" alt="TJ Sokol Mosty u Jablunkova"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/horalka.jpg" alt="Horalka"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/penzion-na-kamyncu.jpg" alt="Penzion Na Kamyncu"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/maflex.png" alt="MAFLEX-CZ"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/hotel-grun.png" alt="Hotel Grůň"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/celenky-od-hanky.jpg" alt="Čelenky od Hanky"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/masaze.jpg" alt="Mgr. Magdalena Podešva – masáže a fyzioterapie"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/lekarna-avena.png" alt="Lékárna Avena Jablunkov"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/vitalplast.png" alt="Vitalplast"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/vinogalerie.png" alt="Vinogalerie"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/anywhere.jpg" alt="AN.YWHERE"></div>
+      </div>
+    </div>
+    <div class="sponzori" data-rok="2023">
+      <h3 class="sp-rok"><b>2023</b> XXVIII. ročník</h3>
+      <div class="logos">
+        <div class="logo text"><span>LEXONA</span></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/moravia-steel.png" alt="Moravia Steel"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/maflex.png" alt="MAFLEX-CZ"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/hotel-grun.png" alt="Hotel Grůň"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/vitalplast.png" alt="Vitalplast"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/obec-mosty.png" alt="Obec Mosty u Jablunkova"></div>
+        <div class="logo text"><span>Gazur a syn</span></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/celenky-od-hanky.jpg" alt="Čelenky od Hanky"></div>
+        <div class="logo plna"><img loading="lazy" src="obrazky/partneri/malina-ski-school.jpg" alt="Malina Ski School"></div>
+        <div class="logo text"><span>Milujeme hory</span></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/chata-skalka.jpg" alt="Horská chata Skalka"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/tj-sokol-mosty.jpg" alt="TJ Sokol Mosty u Jablunkova"></div>
+        <div class="logo"><img loading="lazy" src="obrazky/partneri/anywhere.jpg" alt="AN.YWHERE"></div>
+      </div>
     </div>
     <div class="partner-cta reveal">
       <p><b>Chcete běh podpořit?</b>Vaše logo uvidí všichni závodníci i fanoušci.</p>
@@ -1162,6 +1228,26 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
   /* Postupné zobrazování */
+  // Partneři podle ročníků: tlačítka se vytvoří z bloků .sponzori, výchozí je nejnovější rok
+  const bloky = [...document.querySelectorAll('.sponzori')].sort((a,b) => b.dataset.rok - a.dataset.rok);
+  const roky = document.getElementById('roky');
+  if(roky && bloky.length > 1){
+    const ukaz = rok => {
+      bloky.forEach(b => b.hidden = b.dataset.rok !== rok);
+      roky.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t.dataset.rok === rok));
+    };
+    bloky.forEach((b,i) => {
+      if(i) b.classList.add('minuly');
+      const t = document.createElement('button');
+      t.type = 'button'; t.dataset.rok = b.dataset.rok; t.textContent = b.dataset.rok;
+      if(!i){ const s = document.createElement('small'); s.textContent = 'aktuální'; t.append(s); }
+      t.addEventListener('click', () => ukaz(b.dataset.rok));
+      roky.append(t);
+    });
+    roky.hidden = false;
+    ukaz(bloky[0].dataset.rok);
+  }
+
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'}) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 

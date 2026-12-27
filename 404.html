@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stránka nenalezena | HO Mosty</title>
+<!-- Cesty začínají lomítkem: tahle stránka se zobrazuje na jakékoliv neexistující adrese. -->
+<link rel="icon" href="/obrazky/logo-ho-mosty.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--hot:#ff5a1f;--sun:#ffd23f;--coal:#0b0b0d;--head:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{position:relative;isolation:isolate;overflow-x:hidden;min-height:100svh;display:flex;flex-direction:column;background:#1a110c;color:#fff;font:400 18px/1.6 var(--body)}
+.foto{position:fixed;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(20,11,6,.93) 0%,rgba(20,11,6,.78) 50%,rgba(20,11,6,.45) 100%),url("/obrazky/spolecna-fotka-bezcu.jpg") center 35%/cover}
+header,main{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+header{padding-top:22px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:800 italic 24px/1 var(--head);letter-spacing:.5px}
+.brand img{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:48px;padding-bottom:72px}
+.stitek{background:var(--hot);color:var(--coal);font:600 italic 14px/1 var(--body);letter-spacing:1.4px;text-transform:uppercase;padding:10px 14px;transform:skewX(-14deg);margin-left:4px}
+h1{margin-top:22px;font:900 italic clamp(52px,9vw,112px)/.9 var(--head);text-transform:uppercase;letter-spacing:-.5px}
+h1 span{color:var(--hot)}
+p{margin-top:22px;max-width:520px;color:rgba(255,255,255,.88)}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 0 6px}
+nav a{padding:18px 30px;background:var(--sun);color:var(--coal);text-decoration:none;font:900 italic 21px/1 var(--head);letter-spacing:.8px;text-transform:uppercase;transform:skewX(-14deg)}
+nav a:first-child{background:var(--hot)}
+nav a:last-child{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+nav a:hover{background:#fff;color:var(--coal)}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.pruh{height:10px;background:repeating-linear-gradient(-45deg,var(--hot) 0 14px,var(--sun) 14px 28px)}
+@media (max-width:560px){nav{width:calc(100% - 12px)}nav a{flex:1 1 100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="foto" aria-hidden="true"></div>
+<header><a class="brand" href="/"><img src="/obrazky/logo-ho-mosty.webp" alt="">HO Mosty</a></header>
+<main>
+  <div class="stitek">Stránka nenalezena</div>
+  <h1>Tudy cesta<br><span>nevede</span></h1>
+  <p>Web má novou podobu a tahle adresa už neplatí. Všechno o běhu Mosty–Skalka ale najdeš na úvodní stránce.</p>
+  <nav aria-label="Kam dál">
+    <a href="/">Na úvodní stránku</a>
+    <a href="/#startovka">Startovní listina</a>
+    <a href="/#vysledky">Výsledky</a>
+  </nav>
+</main>
+<div class="pruh" aria-hidden="true"></div>
+</body>
+</html>

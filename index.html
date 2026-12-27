@@ -708,6 +708,22 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
   .st-seznam.zkraceny li:nth-child(n+16){display:none}
   .st-vice:not([hidden]){display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:var(--r-sm);background:var(--night);color:#fff;font:800 italic 19px/1 var(--head);letter-spacing:.5px;cursor:pointer}
 }
+
+/* ===== KATEGORIE – klikací, se závodníky ===== */
+.cat-odkaz{color:var(--accent-d);font-weight:600;text-underline-offset:4px}
+.cat-grid{align-items:start}
+button.chip{cursor:pointer;font-family:inherit;color:inherit;border:0;transition:background .15s,color .15s}
+button.chip small{margin-left:7px;font-size:13px;font-weight:700;color:var(--accent-d)}
+.cat .chips button.chip:hover{background:#ffe6d8}
+.cat .chips button.chip[aria-expanded="true"]{background:var(--accent);color:var(--night);box-shadow:4px 4px 0 var(--sun)}
+button.chip[aria-expanded="true"] small{color:var(--night)}
+button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+.cat-lide{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cat-lide[hidden]{display:none}
+.cat-lide p{margin-bottom:8px;font-weight:700;color:#16191d}
+.cat-lide .st-seznam{columns:2;column-gap:26px}
+.cat-lide .st-seznam li{grid-template-columns:44px 1fr;min-height:42px}
+@media (max-width:1020px){.cat-lide .st-seznam{columns:1}}
 </style>
 </head>
 <body>
@@ -922,15 +938,18 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
     <div class="sec-head reveal">
       <span class="eyebrow">Kategorie a pravidla</span>
       <h2>Najdi svou <span class="hl">kategorii</span></h2>
+      <p class="lead">Klikni na věk a uvidíš, kdo v kategorii běží. Nebo si otevři <a class="cat-odkaz" href="#startovka">celou startovní listinu</a>.</p>
     </div>
     <div class="cat-grid">
       <article class="cat reveal">
         <header><h3>Ženy</h3><span>věk v letech</span></header>
-        <div class="chips"><span class="chip">Juniorky do 18</span><span class="chip">18–40</span><span class="chip">40–50</span><span class="chip">50–60</span><span class="chip">60 a více</span></div>
+        <div class="chips"><span class="chip" data-chip="JŽ">Juniorky do 18</span><span class="chip" data-chip="Ž">18–40</span><span class="chip" data-chip="Ž40">40–50</span><span class="chip" data-chip="Ž50">50–60</span><span class="chip" data-chip="Ž60">60 a více</span></div>
+        <div class="cat-lide" hidden></div>
       </article>
       <article class="cat reveal d1">
         <header><h3>Muži</h3><span>věk v letech</span></header>
-        <div class="chips"><span class="chip">Junioři do 18</span><span class="chip">18–40</span><span class="chip">40–50</span><span class="chip">50–60</span><span class="chip">60 a více</span></div>
+        <div class="chips"><span class="chip" data-chip="JM">Junioři do 18</span><span class="chip" data-chip="M">18–40</span><span class="chip" data-chip="M40">40–50</span><span class="chip" data-chip="M50">50–60</span><span class="chip" data-chip="M60">60 a více</span></div>
+        <div class="cat-lide" hidden></div>
       </article>
     </div>
     <div class="rules">
@@ -1383,7 +1402,7 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
     const bezHacku = s => s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
     const radky = [...stSeznam.children].map(el => ({el, kat: el.dataset.kat, cislo: el.querySelector('b').textContent, jmeno: bezHacku(el.querySelector('span').textContent)}));
     let kat = '', cele = false;
-    const slovo = n => n === 1 ? 'závodník' : n > 1 && n < 5 ? 'závodníci' : 'závodníků';
+    const slovo = (n, k = '') => k.includes('Ž') ? (n > 0 && n < 5 ? 'závodnice' : 'závodnic') : n === 1 ? 'závodník' : n > 1 && n < 5 ? 'závodníci' : 'závodníků';
     const filtruj = () => {
       const q = bezHacku(hledat.value), slova = q.split(' ');
       let n = 0;
@@ -1394,13 +1413,36 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
       const zkratit = !cele && !kat && !q;
       stSeznam.classList.toggle('zkraceny', zkratit); vice.hidden = !zkratit;
       const popis = tlac.find(t => t.dataset.kat === kat).dataset.popis;
-      stav.textContent = n ? popis + ' · ' + n + ' ' + slovo(n) : 'Nikoho takového jsme nenašli. Zkus jen příjmení nebo číslo.';
+      stav.textContent = n ? popis + ' · ' + n + ' ' + slovo(n, kat) : 'Nikoho takového jsme nenašli. Zkus jen příjmení nebo číslo.';
     };
     tlac.forEach(t => t.addEventListener('click', () => { kat = t.dataset.kat; tlac.forEach(x => x.setAttribute('aria-pressed', x === t)); filtruj(); }));
     hledat.addEventListener('input', filtruj);
     vice.addEventListener('click', () => { cele = true; filtruj(); });
     document.getElementById('st-ovladani').hidden = false;
     filtruj();
+    /* Kategorie: po kliknutí ukáže v kartě závodníky ze startovní listiny */
+    document.querySelectorAll('.cat').forEach((karta, i) => {
+      const lide = karta.querySelector('.cat-lide'); lide.id = 'cat-lide-' + i;
+      karta.querySelectorAll('[data-chip]').forEach(ch => {
+        const k = ch.dataset.chip, moji = radky.filter(r => r.kat === k);
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.dataset.chip = k; b.textContent = ch.textContent;
+        const pocet = document.createElement('small'); pocet.textContent = moji.length; pocet.title = moji.length + ' ' + slovo(moji.length, k); b.append(pocet);
+        b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', lide.id);
+        b.addEventListener('click', () => {
+          const otevrit = b.getAttribute('aria-expanded') !== 'true';
+          karta.querySelectorAll('button.chip').forEach(x => x.setAttribute('aria-expanded', x === b && otevrit));
+          lide.hidden = !otevrit; lide.replaceChildren();
+          if(!otevrit) return;
+          const nadpis = document.createElement('p');
+          nadpis.textContent = (tlac.find(t => t.dataset.kat === k)?.dataset.popis || ch.textContent) + ' · ' + moji.length + ' ' + slovo(moji.length, k);
+          const ol = document.createElement('ol'); ol.className = 'st-seznam'; ol.setAttribute('data-nosnippet', '');
+          moji.forEach(r => { const li = r.el.cloneNode(true); li.hidden = false; li.querySelector('i').remove(); ol.append(li); });
+          lide.append(nadpis, ol);
+        });
+        ch.replaceWith(b);
+      });
+    });
   }
 
   /* Postupné zobrazování */

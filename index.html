@@ -678,6 +678,36 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
 .logo.text{display:grid;place-items:center;padding:12px;text-align:center}
 .logo.text span{font:900 italic clamp(19px,2.1vw,28px)/1.05 var(--head);letter-spacing:.4px;color:#16191d}
 .minuly .logo.text span{color:#6b727a}
+
+/* ===== STARTOVNÍ LISTINA ===== */
+.btn-s.listina{background:var(--sun);color:var(--night)}
+.btn-s.listina:hover{background:#fff}
+.startovka{background:#fff}
+.st-ovladani{display:grid;gap:16px;margin-bottom:18px}
+.st-ovladani[hidden],.st-vice[hidden],.st-seznam li[hidden]{display:none}
+.st-skryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.st-hledat input{width:100%;max-width:440px;padding:14px 16px;border:2px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);font:500 17px/1.2 var(--body)}
+.st-hledat input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.st-kat{display:flex;flex-wrap:wrap;gap:10px;margin-left:5px}
+.st-kat button{min-height:42px;border:0;cursor:pointer;padding:0 14px;background:var(--snow);color:#3d434a;font:800 italic 18px/1 var(--head);letter-spacing:.4px;transform:skewX(-14deg);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .15s,color .15s}
+.st-kat button small{margin-left:4px;font:600 13px/1 var(--body);opacity:.75}
+.st-kat button:hover{background:#ffe6d8}
+.st-kat button[aria-pressed="true"]{background:var(--accent);color:var(--night);box-shadow:4px 4px 0 var(--sun)}
+.st-kat button:focus-visible,.st-vice:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+.st-stav{font-weight:600;color:#4f565e}
+.st-seznam{list-style:none;margin:0;padding:0;columns:3;column-gap:34px}
+.st-seznam li{break-inside:avoid;display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;min-height:46px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.st-seznam b{display:grid;place-items:center;height:30px;background:var(--night);color:var(--sun);font:900 italic 19px/1 var(--head);font-variant-numeric:tabular-nums;transform:skewX(-14deg)}
+.st-seznam span{min-width:0;overflow-wrap:anywhere;color:var(--ink);line-height:1.25}
+.st-seznam strong{font-weight:700}
+.st-seznam i{min-width:42px;text-align:right;font:800 italic 17px/1 var(--head);color:var(--accent-d)}
+.st-vice{display:none}
+@media (max-width:1020px){.st-seznam{columns:2}}
+@media (max-width:680px){
+  .st-seznam{columns:1}
+  .st-seznam.zkraceny li:nth-child(n+16){display:none}
+  .st-vice:not([hidden]){display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:var(--r-sm);background:var(--night);color:#fff;font:800 italic 19px/1 var(--head);letter-spacing:.5px;cursor:pointer}
+}
 </style>
 </head>
 <body>
@@ -692,6 +722,7 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
     <nav class="nav" aria-label="Hlavní menu">
       <a href="#program">Program</a>
       <a href="#kategorie">Kategorie</a>
+      <a href="#startovka">Startovka</a>
       <a href="#startovne">Startovné</a>
       <a href="#vysledky">Výsledky</a>
       <a href="#oddil">Oddíl</a>
@@ -718,6 +749,7 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
       <p class="h2-lead">Poslední kopec roku. Vyběhni z&nbsp;Mostů u&nbsp;Jablunkova až k&nbsp;horské chatě Skalka – nahoře čeká polévka a&nbsp;teplý čaj.</p>
       <div class="h2-cta">
         <a class="btn-s" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener"><span>Registruj se</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-s listina" href="#startovka"><span>Startovní listina</span></a>
         <a class="btn-s ghost" href="#program"><span>Program dne</span></a>
       </div>
       <div class="h2-stats">
@@ -905,6 +937,122 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
       <div class="rule reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><p>Kategorie se otevře, když v ní startují <b>alespoň 3 běžci</b>.</p></div>
       <div class="rule reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 11h8M12 17v3"/></svg><p>Startovní číslo s čipem měj <b>viditelně na hrudi</b>, jinak se čas nezapíše.</p></div>
       <div class="rule reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3l3 18M17 3l-3 18"/></svg><p>Běžecké hole smí jen kategorie <b>60 a více</b>. Ostatním jsou zakázané.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STARTOVNÍ LISTINA ============ -->
+<section class="startovka" id="startovka">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Startovní listina 2026</span>
+      <h2>Kdo se postaví <span class="hl">na start</span></h2>
+      <p class="lead">Závodníci přihlášení online. Kdo se přihlásí ráno na místě, dostane startovní číslo při prezentaci.</p>
+    </div>
+    <div class="st-panel">
+      <div class="st-ovladani" id="st-ovladani" hidden>
+        <label class="st-hledat"><span class="st-skryte">Najít závodníka podle jména nebo čísla</span><input type="search" id="st-hledat" placeholder="Najdi své jméno nebo číslo" autocomplete="off"></label>
+        <div class="st-kat" role="group" aria-label="Filtr podle kategorie">
+        <button type="button" data-kat="" data-popis="Všechny kategorie" aria-pressed="true">Všichni <small>83</small></button>
+        <button type="button" data-kat="M" data-popis="Muži 18–40 let" aria-pressed="false">M <small>19</small></button>
+        <button type="button" data-kat="M40" data-popis="Muži 40–50 let" aria-pressed="false">M40 <small>10</small></button>
+        <button type="button" data-kat="M50" data-popis="Muži 50–60 let" aria-pressed="false">M50 <small>9</small></button>
+        <button type="button" data-kat="M60" data-popis="Muži 60 a více let" aria-pressed="false">M60 <small>10</small></button>
+        <button type="button" data-kat="JM" data-popis="Junioři do 18 let" aria-pressed="false">JM <small>20</small></button>
+        <button type="button" data-kat="Ž" data-popis="Ženy 18–40 let" aria-pressed="false">Ž <small>4</small></button>
+        <button type="button" data-kat="Ž40" data-popis="Ženy 40–50 let" aria-pressed="false">Ž40 <small>4</small></button>
+        <button type="button" data-kat="Ž50" data-popis="Ženy 50–60 let" aria-pressed="false">Ž50 <small>2</small></button>
+        <button type="button" data-kat="Ž60" data-popis="Ženy 60 a více let" aria-pressed="false">Ž60 <small>1</small></button>
+        <button type="button" data-kat="JŽ" data-popis="Juniorky do 18 let" aria-pressed="false">JŽ <small>4</small></button>
+        </div>
+        <p class="st-stav" id="st-stav" aria-live="polite"></p>
+      </div>
+      <ol class="st-seznam" id="st-seznam" data-nosnippet>
+        <li data-kat="Ž"><b>1</b><span>Pavla <strong>Uherková</strong></span><i>Ž</i></li>
+        <li data-kat="M"><b>2</b><span>Krystian <strong>Zahraj</strong></span><i>M</i></li>
+        <li data-kat="M50"><b>3</b><span>Viktor <strong>Lenczowski</strong></span><i>M50</i></li>
+        <li data-kat="M60"><b>4</b><span>Vladimír <strong>Balosak</strong></span><i>M60</i></li>
+        <li data-kat="M50"><b>5</b><span>Zbigniew <strong>Heczko</strong></span><i>M50</i></li>
+        <li data-kat="Ž60"><b>6</b><span>Anna <strong>Balošáková</strong></span><i>Ž60</i></li>
+        <li data-kat="JM"><b>7</b><span>Filip <strong>Velecký</strong></span><i>JM</i></li>
+        <li data-kat="M"><b>8</b><span>Adam <strong>Velecký</strong></span><i>M</i></li>
+        <li data-kat="M40"><b>9</b><span>Stanislav <strong>Kováček</strong></span><i>M40</i></li>
+        <li data-kat="M40"><b>10</b><span>David <strong>Sejkora</strong></span><i>M40</i></li>
+        <li data-kat="Ž40"><b>11</b><span>Zuzana <strong>Starečková</strong></span><i>Ž40</i></li>
+        <li data-kat="JM"><b>12</b><span>Marian <strong>Marosz</strong></span><i>JM</i></li>
+        <li data-kat="M40"><b>13</b><span>Marian <strong>Marosz</strong></span><i>M40</i></li>
+        <li data-kat="M"><b>14</b><span>Vojtěch <strong>Čihák</strong></span><i>M</i></li>
+        <li data-kat="Ž"><b>15</b><span>Veronika <strong>Siebeltová</strong></span><i>Ž</i></li>
+        <li data-kat="M50"><b>16</b><span>Milan <strong>Samiec</strong></span><i>M50</i></li>
+        <li data-kat="M"><b>17</b><span>Antonín <strong>Sedlák</strong></span><i>M</i></li>
+        <li data-kat="M40"><b>18</b><span>Filip <strong>Žajdlík</strong></span><i>M40</i></li>
+        <li data-kat="M"><b>19</b><span>Jan <strong>Fousek</strong></span><i>M</i></li>
+        <li data-kat="M50"><b>20</b><span>Peter <strong>Benčìk</strong></span><i>M50</i></li>
+        <li data-kat="M50"><b>21</b><span>Marek <strong>Škapa</strong></span><i>M50</i></li>
+        <li data-kat="Ž50"><b>22</b><span>Gitka <strong>Kirkpatrick</strong></span><i>Ž50</i></li>
+        <li data-kat="M60"><b>23</b><span>Vladimir <strong>Ballek</strong></span><i>M60</i></li>
+        <li data-kat="M40"><b>24</b><span>Ján <strong>Rábik</strong></span><i>M40</i></li>
+        <li data-kat="Ž40"><b>25</b><span>Edita <strong>Kučáková</strong></span><i>Ž40</i></li>
+        <li data-kat="M"><b>26</b><span>Miroslav <strong>Turek</strong></span><i>M</i></li>
+        <li data-kat="M"><b>27</b><span>Pavel <strong>Kolář</strong></span><i>M</i></li>
+        <li data-kat="M"><b>28</b><span>David <strong>Frola</strong></span><i>M</i></li>
+        <li data-kat="JM"><b>29</b><span>Sebastian <strong>Frola</strong></span><i>JM</i></li>
+        <li data-kat="M60"><b>30</b><span>Roman <strong>Slowioczek</strong></span><i>M60</i></li>
+        <li data-kat="M60"><b>31</b><span>Vladislav <strong>Martynek</strong></span><i>M60</i></li>
+        <li data-kat="M"><b>32</b><span>Václav <strong>Vojkovský</strong></span><i>M</i></li>
+        <li data-kat="M60"><b>33</b><span>Jan <strong>Jaroš</strong></span><i>M60</i></li>
+        <li data-kat="Ž40"><b>34</b><span>Ilona <strong>Pavlíková</strong></span><i>Ž40</i></li>
+        <li data-kat="M"><b>35</b><span>Petr <strong>Beniač</strong></span><i>M</i></li>
+        <li data-kat="Ž50"><b>36</b><span>Belinda <strong>Kaiser</strong></span><i>Ž50</i></li>
+        <li data-kat="M"><b>37</b><span>Tom <strong>Korzeniowski</strong></span><i>M</i></li>
+        <li data-kat="M50"><b>38</b><span>Tomáš <strong>Ryška</strong></span><i>M50</i></li>
+        <li data-kat="JM"><b>39</b><span>Viktor <strong>Kowolowski</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>40</b><span>Jakub <strong>Dudys</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>41</b><span>Jonáš <strong>Dudys</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>42</b><span>Dominik <strong>Samiec</strong></span><i>JM</i></li>
+        <li data-kat="Ž"><b>43</b><span>Petra <strong>Bruková</strong></span><i>Ž</i></li>
+        <li data-kat="JM"><b>44</b><span>Lukáš <strong>Bruk</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>45</b><span>Tomáš <strong>Bruk</strong></span><i>JM</i></li>
+        <li data-kat="M40"><b>46</b><span>Jan <strong>Vodáček</strong></span><i>M40</i></li>
+        <li data-kat="M"><b>47</b><span>Filip <strong>Cienciala</strong></span><i>M</i></li>
+        <li data-kat="M60"><b>48</b><span>Emil <strong>Cisárik</strong></span><i>M60</i></li>
+        <li data-kat="M"><b>49</b><span>Petr <strong>Martynek</strong></span><i>M</i></li>
+        <li data-kat="JM"><b>50</b><span>Radek <strong>Samohyl</strong></span><i>JM</i></li>
+        <li data-kat="Ž"><b>51</b><span>Kristýna <strong>Otevřelová</strong></span><i>Ž</i></li>
+        <li data-kat="M"><b>52</b><span>Vít <strong>Otevřel</strong></span><i>M</i></li>
+        <li data-kat="M50"><b>53</b><span>Kamil <strong>Lipowski</strong></span><i>M50</i></li>
+        <li data-kat="JM"><b>54</b><span>Matěj <strong>Cieślar</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>55</b><span>Jakub <strong>Szlaur</strong></span><i>JM</i></li>
+        <li data-kat="M"><b>56</b><span>Šimon <strong>Černý</strong></span><i>M</i></li>
+        <li data-kat="JM"><b>57</b><span>Jakub <strong>Grünwald</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>58</b><span>Tobiáš <strong>Dudys</strong></span><i>JM</i></li>
+        <li data-kat="M"><b>59</b><span>Jan <strong>Židek</strong></span><i>M</i></li>
+        <li data-kat="M"><b>60</b><span>Roman <strong>Zwyrtek</strong></span><i>M</i></li>
+        <li data-kat="JM"><b>61</b><span>Lukáš <strong>Genzer</strong></span><i>JM</i></li>
+        <li data-kat="M40"><b>62</b><span>Tomáš <strong>Genzer</strong></span><i>M40</i></li>
+        <li data-kat="M"><b>63</b><span>Roman <strong>Petrek</strong></span><i>M</i></li>
+        <li data-kat="JM"><b>64</b><span>Tomasz <strong>Mokrosz</strong></span><i>JM</i></li>
+        <li data-kat="M50"><b>65</b><span>Tomáš <strong>Ernst</strong></span><i>M50</i></li>
+        <li data-kat="JM"><b>66</b><span>Mateusz <strong>Mokrosz</strong></span><i>JM</i></li>
+        <li data-kat="M40"><b>67</b><span>Petr <strong>Swaczyna</strong></span><i>M40</i></li>
+        <li data-kat="M60"><b>68</b><span>Tomáš <strong>Lipina</strong></span><i>M60</i></li>
+        <li data-kat="M40"><b>69</b><span>Petr <strong>Pospíšil</strong></span><i>M40</i></li>
+        <li data-kat="JM"><b>70</b><span>Paweł <strong>Pękal</strong></span><i>JM</i></li>
+        <li data-kat="JM"><b>71</b><span>Lukáš <strong>Myslivec</strong></span><i>JM</i></li>
+        <li data-kat="Ž40"><b>72</b><span>Daniela <strong>Valová</strong></span><i>Ž40</i></li>
+        <li data-kat="JŽ"><b>73</b><span>Ela <strong>Krasňanova</strong></span><i>JŽ</i></li>
+        <li data-kat="M"><b>74</b><span>Jakub <strong>Konderla</strong></span><i>M</i></li>
+        <li data-kat="JŽ"><b>75</b><span>Simona <strong>Šadláková</strong></span><i>JŽ</i></li>
+        <li data-kat="M60"><b>76</b><span>Ladislav <strong>Sventek</strong></span><i>M60</i></li>
+        <li data-kat="M60"><b>77</b><span>Edvard <strong>Rajnoch</strong></span><i>M60</i></li>
+        <li data-kat="M60"><b>78</b><span>Radek <strong>Ryška</strong></span><i>M60</i></li>
+        <li data-kat="M50"><b>79</b><span>Tomasz <strong>Wrobel</strong></span><i>M50</i></li>
+        <li data-kat="JŽ"><b>80</b><span>Nina <strong>Podešva</strong></span><i>JŽ</i></li>
+        <li data-kat="JM"><b>81</b><span>Vilém <strong>Szotkowski</strong></span><i>JM</i></li>
+        <li data-kat="M40"><b>82</b><span>Petr <strong>Szotkowski</strong></span><i>M40</i></li>
+        <li data-kat="JŽ"><b>83</b><span>Helena <strong>Kovářova</strong></span><i>JŽ</i></li>
+      </ol>
+      <button type="button" class="st-vice" id="st-vice" hidden>Zobrazit všech 83 závodníků</button>
     </div>
   </div>
 </section>
@@ -1226,6 +1374,34 @@ footer .copy{border-top-color:rgba(0,0,0,.08)}
     sticky.classList.toggle('show', scrollY > hero.offsetHeight - 200);
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Startovní listina: hledání a filtr kategorií */
+  const stSeznam = document.getElementById('st-seznam');
+  if(stSeznam){
+    const hledat = document.getElementById('st-hledat'), stav = document.getElementById('st-stav'), vice = document.getElementById('st-vice');
+    const tlac = [...document.querySelectorAll('.st-kat button')];
+    const bezHacku = s => s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+    const radky = [...stSeznam.children].map(el => ({el, kat: el.dataset.kat, cislo: el.querySelector('b').textContent, jmeno: bezHacku(el.querySelector('span').textContent)}));
+    let kat = '', cele = false;
+    const slovo = n => n === 1 ? 'závodník' : n > 1 && n < 5 ? 'závodníci' : 'závodníků';
+    const filtruj = () => {
+      const q = bezHacku(hledat.value), slova = q.split(' ');
+      let n = 0;
+      radky.forEach(r => {
+        const ok = (!kat || r.kat === kat) && (!q || (/^\d+$/.test(q) ? r.cislo === q : slova.every(s => r.jmeno.includes(s))));
+        r.el.hidden = !ok; if(ok) n++;
+      });
+      const zkratit = !cele && !kat && !q;
+      stSeznam.classList.toggle('zkraceny', zkratit); vice.hidden = !zkratit;
+      const popis = tlac.find(t => t.dataset.kat === kat).dataset.popis;
+      stav.textContent = n ? popis + ' · ' + n + ' ' + slovo(n) : 'Nikoho takového jsme nenašli. Zkus jen příjmení nebo číslo.';
+    };
+    tlac.forEach(t => t.addEventListener('click', () => { kat = t.dataset.kat; tlac.forEach(x => x.setAttribute('aria-pressed', x === t)); filtruj(); }));
+    hledat.addEventListener('input', filtruj);
+    vice.addEventListener('click', () => { cele = true; filtruj(); });
+    document.getElementById('st-ovladani').hidden = false;
+    filtruj();
+  }
 
   /* Postupné zobrazování */
   // Partneři podle ročníků: tlačítka se vytvoří z bloků .sponzori, výchozí je nejnovější rok

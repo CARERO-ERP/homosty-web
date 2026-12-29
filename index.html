@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Běh do vrchu Mosty–Skalka 2026 | HO Mosty</title>
-<meta name="description" content="XXXI. ročník běhu do vrchu Mosty–Skalka, memoriál Milana Podešvy. Pondělí 28. 12. 2026, start v 10:00. Online registrace za 300 Kč do 23. 12.">
+<meta name="description" content="Běh do vrchu Mosty–Skalka, memoriál Milana Podešvy. Výsledky 2026 i starších ročníků od roku 1999, fotky a všechno o závodě.">
 <link rel="canonical" href="https://homosty.cz/">
 <link rel="icon" href="obrazky/logo-ho-mosty.webp">
 <!-- Náhled při sdílení na Facebooku, WhatsAppu apod. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://homosty.cz/">
-<meta property="og:title" content="Běh do vrchu Mosty–Skalka · 28. 12. 2026">
-<meta property="og:description" content="XXXI. ročník, memoriál Milana Podešvy. Start v 10:00, online registrace za 300 Kč do 23. 12.">
+<meta property="og:title" content="Běh do vrchu Mosty–Skalka · výsledky 2026">
+<meta property="og:description" content="Memoriál Milana Podešvy. Podívej se na výsledky 2026 i starších ročníků od roku 1999.">
 <meta property="og:image" content="https://homosty.cz/obrazky/spolecna-fotka-bezcu.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
@@ -281,6 +281,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 /* Sticky mobile CTA */
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(10,26,43,.94);backdrop-filter:blur(12px);color:#fff;box-shadow:var(--shadow-lg);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .sticky.show{transform:none}
+.sticky[hidden]{display:none!important}
 .sticky small{display:block;font-size:12px;opacity:.7}
 .sticky b{font-size:15px}
 .sticky .btn{padding:13px 18px;font-size:15px}
@@ -725,6 +726,13 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 .cat-lide .st-seznam{columns:2;column-gap:26px}
 .cat-lide .st-seznam li{grid-template-columns:44px 1fr;min-height:42px}
 @media (max-width:1020px){.cat-lide .st-seznam{columns:1}}
+.starsi{margin-top:34px}
+.starsi h3{font-size:20px;font-family:var(--body);font-weight:700;color:#16191d;margin-bottom:14px}
+.starsi div{display:flex;flex-wrap:wrap;gap:10px}
+.starsi a{display:flex;align-items:center;min-height:46px;padding:0 17px;background:var(--card);border-radius:var(--r-sm);box-shadow:var(--shadow);font:800 23px/1 var(--head);color:var(--night);text-decoration:none;transition:background .2s,transform .2s}
+.starsi a:hover,.starsi a:focus-visible{background:var(--sun);transform:translateY(-2px)}
+.brand-badge{flex:none}
+@media (min-width:961px) and (max-width:1180px){.top .brand small{display:none}.nav a:not(.btn){padding:10px 8px}}
 </style>
 </head>
 <body>
@@ -745,7 +753,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       <a href="#oddil">Oddíl</a>
       <a href="#fotky">Fotky</a>
       <a href="#partneri">Partneři</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrace</a>
+      <a class="btn" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener">Výsledky 2026</a>
     </nav>
   </div>
 </header>
@@ -765,7 +773,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       <div class="h2-route">Mosty <span class="ar">➜</span> Skalka</div>
       <p class="h2-lead">Poslední kopec roku. Vyběhni z&nbsp;Mostů u&nbsp;Jablunkova až k&nbsp;horské chatě Skalka – nahoře čeká polévka a&nbsp;teplý čaj.</p>
       <div class="h2-cta">
-        <a class="btn-s" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener"><span>Registruj se</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-s" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener"><span>Výsledky 2026</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn-s listina" href="#startovka"><span>Startovní listina</span></a>
         <a class="btn-s ghost" href="#program"><span>Program dne</span></a>
       </div>
@@ -874,7 +882,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       <h2 style="margin-top:12px">Přidej se <span class="hl">k partě</span></h2>
       <p>Každý rok mezi svátky vyběhne do kopce pořádná skupina lidí. Letos na fotce můžeš být i ty.</p>
     </div>
-    <a class="btn big reveal d1" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Jdu do toho</a>
+    <a class="btn big reveal d1" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener">Výsledky 2026</a>
   </div>
 </section>
 
@@ -1082,19 +1090,15 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Startovné</span>
-      <h2>Registruj se včas <span class="hl">a ušetři</span></h2>
+      <h2>Kolik stojí <span class="hl">start</span></h2>
+      <p class="lead">Takové bylo startovné v roce 2026. Registraci na další ročník otevřeme v&nbsp;roce&nbsp;2027.</p>
     </div>
     <div class="price-grid">
       <article class="price best reveal">
         <span class="ribbon">Ušetříš 100 Kč</span>
         <small>Online registrace</small>
         <div class="amount">300<sub>Kč</sub></div>
-        <p>Registrace i platba do <b style="color:#fff">23.&nbsp;12.&nbsp;2026</b>. Do poznámky k platbě napiš své jméno.</p>
-        <div class="account">
-          <code id="acc">5663804053/0800</code>
-          <button type="button" data-copy="5663804053/0800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Kopírovat</button>
-        </div>
-        <a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrovat se online</a>
+        <p>Při registraci a platbě předem.</p>
       </article>
       <article class="price reveal d1">
         <small>Na místě</small>
@@ -1127,18 +1131,22 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       <h2>Jak se běželo <span class="hl">minule</span></h2>
     </div>
     <div class="grid">
-      <a class="res reveal" href="vysledky/vysledky-2025.pdf" target="_blank" rel="noopener">
+      <a class="res reveal" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener">
+        <div class="yr">20<em>26</em></div>
+        <span>XXXI. ročník · výsledky (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="res reveal d1" href="vysledky/vysledky-2025.pdf" target="_blank" rel="noopener">
         <div class="yr">20<em>25</em></div>
         <span>XXX. ročník · výsledky (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="res reveal d1" href="vysledky/vysledky-2023.pdf" target="_blank" rel="noopener">
+      <a class="res reveal d2" href="vysledky/vysledky-2023.pdf" target="_blank" rel="noopener">
         <div class="yr">20<em>23</em></div>
         <span>XXVIII. ročník · výsledky (PDF) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <div class="res next reveal d2">
-        <div class="yr">2026</div>
-        <span>Tady budeš i ty. Výsledky po závodě.</span>
-      </div>
+    </div>
+    <div class="starsi reveal">
+      <h3>Starší ročníky</h3>
+      <div><a href="vysledky/vysledky-2022.pdf" target="_blank" rel="noopener">2022</a><a href="vysledky/vysledky-2021.pdf" target="_blank" rel="noopener">2021</a><a href="vysledky/vysledky-2019.pdf" target="_blank" rel="noopener">2019</a><a href="vysledky/vysledky-2018.pdf" target="_blank" rel="noopener">2018</a><a href="vysledky/vysledky-2017.pdf" target="_blank" rel="noopener">2017</a><a href="vysledky/vysledky-2016.pdf" target="_blank" rel="noopener">2016</a><a href="vysledky/vysledky-2015.pdf" target="_blank" rel="noopener">2015</a><a href="vysledky/vysledky-2014.pdf" target="_blank" rel="noopener">2014</a><a href="vysledky/vysledky-2013.pdf" target="_blank" rel="noopener">2013</a><a href="vysledky/vysledky-2012.pdf" target="_blank" rel="noopener">2012</a><a href="vysledky/vysledky-2011.pdf" target="_blank" rel="noopener">2011</a><a href="vysledky/vysledky-2010.pdf" target="_blank" rel="noopener">2010</a><a href="vysledky/vysledky-2009.pdf" target="_blank" rel="noopener">2009</a><a href="vysledky/vysledky-2008.pdf" target="_blank" rel="noopener">2008</a><a href="vysledky/vysledky-2007.pdf" target="_blank" rel="noopener">2007</a><a href="vysledky/vysledky-2006.pdf" target="_blank" rel="noopener">2006</a><a href="vysledky/vysledky-2005.pdf" target="_blank" rel="noopener">2005</a><a href="vysledky/vysledky-2004.pdf" target="_blank" rel="noopener">2004</a><a href="vysledky/vysledky-2003.pdf" target="_blank" rel="noopener">2003</a><a href="vysledky/vysledky-2001.pdf" target="_blank" rel="noopener">2001</a><a href="vysledky/vysledky-2000.pdf" target="_blank" rel="noopener">2000</a><a href="vysledky/vysledky-1999.pdf" target="_blank" rel="noopener">1999</a></div>
     </div>
   </div>
 </section>
@@ -1287,8 +1295,8 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       <p class="lead">Nenašel jsi odpověď? Napiš na <a href="mailto:homosty@centrum.cz">homosty@centrum.cz</a> nebo zavolej <a href="tel:+420728240830">728&nbsp;240&nbsp;830</a>.</p>
     </div>
     <div class="reveal d1">
-      <details open><summary>Do kdy se musím registrovat?</summary><p>Online registraci i platbu je potřeba stihnout do 23. 12. 2026 – pak platí zvýhodněných 300 Kč. Později se můžeš přihlásit na místě v den závodu (7:45–9:00) za 400 Kč.</p></details>
-      <details><summary>Jak zaplatím startovné?</summary><p>Převodem na účet 5663804053/0800, do poznámky napiš své jméno. Zahraniční účastníci mohou zaplatit na místě 15 €.</p></details>
+      <details open><summary>Kdy se můžu registrovat?</summary><p>Registrace na rok 2026 už skončila. Na další ročník ji otevřeme v&nbsp;roce&nbsp;2027 tady na webu.</p></details>
+      <details><summary>Jak zaplatím startovné?</summary><p>Teď ještě nic neposílej. Číslo účtu i pokyny k platbě tu najdeš, až otevřeme registraci na další ročník.</p></details>
       <details><summary>Kde se převléknu a osprchuji?</summary><p>V nově zrekonstruované sokolovně TJ Sokol Mosty u Jablunkova, kde probíhá i prezentace. Jsou tam šatny i sprchy.</p></details>
       <details><summary>Jak se dostanou moje věci do cíle?</summary><p>V 9:00 vyvážíme věci běžců na Skalku. Stačí je odevzdat při prezentaci.</p></details>
       <details><summary>Můžu běžet s holemi?</summary><p>Jen pokud ti je 60 a více let. V ostatních kategoriích jsou hole zakázané.</p></details>
@@ -1300,11 +1308,11 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 <!-- ============ ZÁVĚREČNÁ VÝZVA ============ -->
 <section class="final">
   <div class="wrap">
-    <span class="eyebrow" style="color:var(--sun)">28. 12. 2026 · 10:00</span>
-    <h2 style="margin-top:14px">Uvidíme se <span class="hl">na startu!</span></h2>
-    <p>Vezmi s sebou kamaráda – nahoru se to běží líp ve dvou.</p>
+    <span class="eyebrow" style="color:var(--sun)">XXXI. ročník je za námi</span>
+    <h2 style="margin-top:14px">Uvidíme se <span class="hl">příště!</span></h2>
+    <p>Díky všem, kdo vyběhli na Skalku. Příště vezmi s sebou i kamaráda.</p>
     <div class="cta-row">
-      <a class="btn big pulse" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrovat se</a>
+      <a class="btn big pulse" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener">Výsledky 2026</a>
       <button class="btn big ghost" type="button" data-share>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
         Pozvat kamaráda
@@ -1343,7 +1351,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 </footer>
 
 <!-- Plovoucí tlačítko na mobilu -->
-<div class="sticky" id="sticky">
+<div class="sticky" id="sticky" hidden>
   <div><b>300 Kč online</b><small id="sticky-sub">registrace do 23. 12.</small></div>
   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdUdkfF3pKdeMKIY2UQdqogujfoTdCwMWfu6AN2s1tJ9yZqkQ/viewform" target="_blank" rel="noopener">Registrovat</a>
 </div>
@@ -1381,7 +1389,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       sub.textContent = 'přihláška na místě 400 Kč';
       $('#reg-bar').style.width = '100%';
     } else {
-      regText.textContent = 'Výsledky zveřejníme brzy po závodě.';
+      if(!regText.dataset.po){ regText.dataset.po = 1; regText.innerHTML = 'Výsledky 2026 už jsou tady. <a href="#vysledky" style="color:inherit;font-weight:700">Podívej se</a>'; }
       $('#reg-bar').style.width = '100%';
     }
   }
@@ -1500,7 +1508,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 
   /* Pozvat kamaráda */
   document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
-    const data = {title:'Běh do vrchu Mosty–Skalka', text:'Poběž se mnou 28. 12. z Mostů na Skalku! Online registrace za 300 Kč do 23. 12.', url:'https://homosty.cz'};
+    const data = {title:'Běh do vrchu Mosty–Skalka', text:'Poběž se mnou příště z Mostů na Skalku! Běží se každý rok mezi svátky.', url:'https://homosty.cz'};
     if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
     else { try{ await navigator.clipboard.writeText(data.text+' '+data.url); say('Pozvánka zkopírována – pošli ji kamarádovi'); }catch(e){ say(data.url); } }
   }));

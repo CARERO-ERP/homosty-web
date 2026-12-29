@@ -733,7 +733,80 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 .starsi a:hover,.starsi a:focus-visible{background:var(--sun);transform:translateY(-2px)}
 .brand-badge{flex:none}
 @media (min-width:961px) and (max-width:1180px){.top .brand small{display:none}.nav a:not(.btn){padding:10px 8px}}
+
+/* ===== VÝSLEDKY – hledání běžce, ročníky, nejlepší časy, vítězové ===== */
+.vy{margin-bottom:44px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden}
+.vy[hidden],.vy [hidden]{display:none!important}
+.vy-tab{display:flex;gap:6px;padding:12px 22px;background:var(--night)}
+.vy-tab button{flex:1;min-height:52px;border:0;cursor:pointer;padding:0 12px;background:transparent;color:#fff;font:800 italic 21px/1.05 var(--head);letter-spacing:.4px;text-transform:uppercase;transform:skewX(-14deg);transition:background .15s,color .15s}
+.vy-tab button:hover{background:rgba(255,255,255,.12)}
+.vy-tab button[aria-selected="true"]{background:var(--accent);color:var(--night)}
+.vy button:focus-visible,.vy select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.vy-obsah{padding:30px}
+.vy-obsah h3{font-size:22px;font-family:var(--body);font-style:normal;font-weight:700;text-transform:none;letter-spacing:-.2px;color:#16191d}
+.vy-obsah h3+p{margin-top:4px;color:#4f565e}
+.vy input,.vy select{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);font:500 17px/1.2 var(--body)}
+.vy select{width:auto;padding-right:40px;font-weight:700;cursor:pointer;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+.vy input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.vy-hledat{max-width:560px;margin-top:16px}
+.vy-hledat input{padding:18px 20px;font-size:19px}
+.vy-popis{margin:20px 0 12px;font-weight:600;color:#4f565e}
+.vy-lide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vy-lide button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:9px 16px;border:0;border-radius:var(--r-sm);background:var(--snow);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font:700 16px/1.25 var(--body);text-align:left;cursor:pointer;transition:background .15s}
+.vy-lide button:hover{background:#ffe6d8}
+.vy-lide small{flex:none;font:800 italic 19px/1 var(--head);color:var(--accent-d)}
+.vy-bezec{margin-top:26px}
+.vy-bezec:focus{outline:0}
+.vy-jm{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px;padding-bottom:16px;border-bottom:3px solid var(--accent)}
+.vy-jm b{font:900 italic clamp(36px,5vw,54px)/1 var(--head);text-transform:uppercase;color:var(--night);overflow-wrap:anywhere}
+.vy-jm span{color:#4f565e;font-weight:500}
+.vy-cisla{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+.vy-cisla div{padding:16px 18px;border-radius:var(--r-sm);background:var(--snow)}
+.vy-cisla b{display:block;font:900 italic 40px/1 var(--head);color:var(--accent-d);font-variant-numeric:tabular-nums}
+.vy-cisla span{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:#4f565e}
+.vy table{width:100%;border-collapse:collapse;margin-top:10px}
+.vy th{padding:10px;text-align:left;font-size:13px;font-weight:600;color:#5d636b;border-bottom:2px solid var(--night);white-space:nowrap}
+.vy td{padding:10px;border-bottom:1px solid var(--line);line-height:1.3;color:var(--ink)}
+.vy .c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vy td.p{width:58px;font:900 italic 21px/1 var(--head);font-variant-numeric:tabular-nums}
+.vy td.t{font-weight:700}
+.vy td.s{color:#5d636b}
+.vy td small{display:none;color:#5d636b;font-size:13.5px;font-weight:400}
+.vy tr.v td.p,.vy tr.v td.t,.vy .k1{color:var(--accent-d);font-weight:700}
+.vy tr.ja td{background:#fff3d1}
+.vy tr.sk td{padding:22px 10px 8px;font:800 italic 22px/1 var(--head);color:var(--night);border-bottom:2px solid var(--accent)}
+.vy td button{border:0;padding:6px 0;margin:-6px 0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:rgba(11,11,13,.25);text-underline-offset:4px;cursor:pointer}
+.vy td button:hover{color:var(--accent-d);text-decoration-color:currentColor}
+.vy .lepsi,.vy td small.lepsi{color:#1d7a3e;font-weight:600}
+.vy .znak{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--sun);color:var(--night);font-size:12px;font-weight:700;white-space:nowrap}
+.vy-lista{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:18px}
+.vy-lista input{flex:1;min-width:220px;max-width:380px}
+.vy-lista a{margin-left:auto;color:var(--accent-d);font-weight:600;text-underline-offset:4px}
+.vy-rad{margin-top:14px}
+.vy-vic{display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:var(--r-sm);background:var(--night);color:#fff;font:800 italic 19px/1 var(--head);letter-spacing:.5px;cursor:pointer}
+.vy-vic:hover{background:var(--accent);color:var(--night)}
+.vy-dva{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;align-items:start}
+.vy-pozn{margin:0;padding:16px 30px;background:var(--snow);font-size:14px;color:#4f565e}
+.vy-pozn a{color:var(--accent-d)}
+.results .vy-pdf{margin-bottom:14px;font-size:20px;font-family:var(--body);font-style:normal;font-weight:700;text-transform:none;letter-spacing:-.2px;color:#16191d}
+@media (max-width:1020px){.vy-lide{grid-template-columns:1fr 1fr}.vy-dva{grid-template-columns:1fr}.vy-tab button{font-size:18px}}
+@media (max-width:680px){
+  .vy-tab{display:grid;grid-template-columns:1fr 1fr;padding:10px 16px}
+  .vy-obsah{padding:22px 16px}
+  .vy-lide{grid-template-columns:1fr}
+  .vy-cisla{grid-template-columns:1fr 1fr}
+  .vy-cisla b{font-size:34px}
+  .vy .d{display:none}
+  .vy td small{display:block;margin-top:3px}
+  .vy td,.vy th{padding:10px 6px}
+  .vy td.p{width:40px}
+  .vy-lista select,.vy-lista input{flex:1 1 100%;max-width:none}
+  .vy-lista a{margin-left:0}
+  .vy .znak{display:block;width:max-content;margin:0 0 4px auto}
+  .vy-pozn{padding:16px}
+}
 </style>
+<script defer src="vysledky/data.js"></script>
 </head>
 <body>
 
@@ -1129,7 +1202,46 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
     <div class="sec-head reveal">
       <span class="eyebrow">Archiv</span>
       <h2>Jak se běželo <span class="hl">minule</span></h2>
+      <p class="lead">Najdi svůj čas, projdi si ročníky nebo se podívej, kdo na Skalku vyhrál nejčastěji.</p>
     </div>
+    <div class="vy" id="vy" data-nosnippet hidden>
+      <div class="vy-tab" role="tablist" aria-label="Výsledky">
+        <button type="button" role="tab" id="vy-t1" aria-controls="vy-p1" aria-selected="true">Najdi sebe</button>
+        <button type="button" role="tab" id="vy-t2" aria-controls="vy-p2" aria-selected="false" tabindex="-1">Ročníky</button>
+        <button type="button" role="tab" id="vy-t3" aria-controls="vy-p3" aria-selected="false" tabindex="-1">Nejlepší časy</button>
+        <button type="button" role="tab" id="vy-t4" aria-controls="vy-p4" aria-selected="false" tabindex="-1">Vítězové</button>
+      </div>
+      <div class="vy-obsah" role="tabpanel" id="vy-p1" aria-labelledby="vy-t1">
+        <h3>Kolikrát jsi běžel a za kolik?</h3>
+        <p>Napiš své jméno a uvidíš svůj čas z každého ročníku.</p>
+        <div class="vy-hledat"><label class="st-skryte" for="vy-kdo">Jméno běžce</label><input type="search" id="vy-kdo" placeholder="Příjmení a jméno" autocomplete="off" spellcheck="false"></div>
+        <p class="vy-popis" id="vy-kdo-stav" aria-live="polite"></p>
+        <div class="vy-lide" id="vy-lide"></div>
+        <div class="vy-bezec" id="vy-bezec" tabindex="-1" hidden></div>
+      </div>
+      <div class="vy-obsah" role="tabpanel" id="vy-p2" aria-labelledby="vy-t2" hidden>
+        <div class="vy-lista">
+          <label class="st-skryte" for="vy-rok">Ročník</label><select id="vy-rok"></select>
+          <label class="st-skryte" for="vy-jmeno">Hledat jméno v ročníku</label><input type="search" id="vy-jmeno" placeholder="Hledat jméno" autocomplete="off" spellcheck="false">
+          <a id="vy-pdf" target="_blank" rel="noopener">Otevřít PDF</a>
+        </div>
+        <div class="st-kat" id="vy-kat" role="group" aria-label="Kategorie"></div>
+        <div class="st-kat vy-rad" id="vy-rad" role="group" aria-label="Seřadit"><button type="button" data-r="cas" aria-pressed="true">Seřadit podle času</button><button type="button" data-r="kat" aria-pressed="false">Seřadit podle kategorií</button></div>
+        <p class="vy-popis" id="vy-stav" aria-live="polite"></p>
+        <div id="vy-tabulka"></div>
+      </div>
+      <div class="vy-obsah" role="tabpanel" id="vy-p3" aria-labelledby="vy-t3" hidden>
+        <div class="st-kat" id="vy-kat3" role="group" aria-label="Kategorie"></div>
+        <p class="vy-popis" id="vy-stav3" aria-live="polite"></p>
+        <div id="vy-casy"></div>
+      </div>
+      <div class="vy-obsah" role="tabpanel" id="vy-p4" aria-labelledby="vy-t4" hidden>
+        <div class="st-kat" id="vy-kat4" role="group" aria-label="Kategorie"></div>
+        <div class="vy-dva"><div id="vy-vyhry"></div><div id="vy-vitezove"></div></div>
+      </div>
+      <p class="vy-pozn">Výsledky od roku 1999. Chybí ročníky 2002 a 2024, v roce 2020 se neběželo. Muži 60+ a věkové kategorie žen jsou až od roku 2023. Našel jsi chybu? Napiš na <a href="mailto:homosty@centrum.cz">homosty@centrum.cz</a>.</p>
+    </div>
+    <h3 class="vy-pdf">Výsledkové listiny v PDF</h3>
     <div class="grid">
       <a class="res reveal" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener">
         <div class="yr">20<em>26</em></div>
@@ -1453,6 +1565,146 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
       });
     });
   }
+
+  /* Výsledky: hledání běžce, ročníky, nejlepší časy a vítězové (data: vysledky/data.js) */
+  addEventListener('DOMContentLoaded', () => {
+    const D = window.HO_VYSLEDKY, box = document.getElementById('vy');
+    if(!D || !box) return;
+    const id = x => document.getElementById(x);
+    const ascii = s => s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+    const cas = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2,'0');
+    const el = (t, c, ...d) => { const e = document.createElement(t); if(c) e.className = c; e.append(...d.filter(x => x !== '' && x != null)); return e; };
+    const roky = Object.keys(D.roky).map(Number).sort((a,b) => b - a);
+    const lide = D.lide.map(([jmeno, jinak], i) => ({i, jmeno, hledat: ascii(jmeno + ' ' + (jinak || '')).split(' '), behy: []}));
+    const vse = {};
+    roky.forEach(rok => {
+      const vKat = {};
+      vse[rok] = D.roky[rok].map(([o, od, k, c], i) => {
+        const kat = D.kat[k], b = {rok, kdo: lide[o], oddil: D.oddily[od], kat, zena: kat[0] === 'Ž' || kat === 'Juniorky', cas: c, por: i + 1, pk: kat ? vKat[kat] = (vKat[kat] || 0) + 1 : 0};
+        lide[o].behy.push(b); return b;
+      });
+      vse[rok].forEach(b => b.zKat = vKat[b.kat]);
+    });
+    const najdi = (kdo, q) => ascii(q).split(' ').every(s => kdo.hledat.some(h => h.startsWith(s)));
+    const let_ = p => new Set(p.behy.map(b => b.rok)).size;
+    const jmenoTl = (kdo, text) => { const b = el('button', '', text || kdo.jmeno); b.type = 'button'; b.addEventListener('click', () => ukazBezce(kdo)); return b; };
+    const tabulka = (hlava, radky) => { const t = el('table'), r = el('tr'); hlava.forEach(([n, c]) => { const h = el('th', c, n); h.scope = 'col'; r.append(h); }); t.append(el('thead', '', r), el('tbody', '', ...radky)); return t; };
+
+    /* Záložky */
+    const tl = [1,2,3,4].map(n => id('vy-t' + n));
+    const zalozka = n => tl.forEach((t, i) => { const a = i + 1 === n; t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1; id('vy-p' + (i + 1)).hidden = !a; });
+    tl.forEach((t, i) => {
+      t.addEventListener('click', () => zalozka(i + 1));
+      t.addEventListener('keydown', e => { const k = {ArrowRight:1, ArrowLeft:-1}[e.key]; if(k){ const c = (i + k + 4) % 4; zalozka(c + 1); tl[c].focus(); } });
+    });
+
+    /* 1. Najdi sebe */
+    const kdo = id('vy-kdo'), seznam = id('vy-lide'), karta = id('vy-bezec'), kdoStav = id('vy-kdo-stav');
+    const nejcastejsi = [...lide].sort((a,b) => let_(b) - let_(a) || a.i - b.i);
+    const nabidka = () => {
+      const q = kdo.value.trim(); karta.hidden = true;
+      const nal = q.length > 1 ? lide.filter(p => najdi(p, q)) : nejcastejsi.slice(0, 6);
+      kdoStav.textContent = q.length < 2 ? 'Nejčastěji na startu' : !nal.length ? 'Nikoho takového jsme nenašli. Zkus jen příjmení nebo jeho začátek.' : nal.length > 12 ? 'Nalezeno ' + nal.length + ' běžců, ukazujeme prvních 12. Připiš i křestní jméno.' : 'Vyber běžce';
+      seznam.hidden = false;
+      seznam.replaceChildren(...nal.slice(0, 12).map(p => { const b = jmenoTl(p); b.append(el('small', '', let_(p) + '×')); return b; }));
+    };
+    const ukazBezce = p => {
+      zalozka(1); kdo.value = p.jmeno; seznam.hidden = true; kdoStav.textContent = '';
+      const b = p.behy, nej = b.reduce((a,x) => x.cas < a.cas ? x : a), por = b.reduce((a,x) => x.por < a.por ? x : a);
+      const vyhry = b.filter(x => x.pk === 1).length, stejne = b.filter(x => x.por === por.por).length, posl = b.find(x => x.oddil);
+      const cislo = (n, t) => el('div', '', el('b', '', n), el('span', '', t));
+      const stare = b[b.length - 1].rok, nove = b[0].rok, n = let_(p);
+      karta.replaceChildren(
+        el('div', 'vy-jm', el('b', '', p.jmeno), el('span', '', posl ? posl.oddil : '')),
+        el('div', 'vy-cisla',
+          cislo(n + '×', stare === nove ? 'v cíli, rok ' + nove : 'v cíli mezi roky ' + stare + ' a ' + nove),
+          cislo(cas(nej.cas), 'nejlepší čas, rok ' + nej.rok),
+          cislo(por.por + '.', 'nejlepší celkové pořadí, ' + (stejne > 1 ? stejne + '×' : 'rok ' + por.rok)),
+          cislo(vyhry + '×', 'vítězství v kategorii')),
+        tabulka([['Rok'], ['Čas','c'], ['Oproti minule','c d'], ['Celkově','c'], ['V kategorii','c d'], ['Kategorie','d']], b.map((x, i) => {
+          const min = b[i + 1], r = min ? x.cas - min.cas : 0, rozdil = !min ? '–' : (r < 0 ? '−' : r > 0 ? '+' : '') + cas(Math.abs(r)), barva = r < 0 ? 'lepsi' : 's';
+          const rok = el('button', '', String(x.rok)); rok.type = 'button'; rok.title = 'Zobrazit celý ročník ' + x.rok; rok.addEventListener('click', () => { ukazRok(x.rok, p); });
+          const c = el('td', 'c t', cas(x.cas)); if(x === nej && b.length > 1) c.prepend(el('span', 'znak', 'nejlepší'), ' '); if(min) c.append(el('small', barva, rozdil));
+          return el('tr', '', el('td', '', rok, el('small', '', (x.kat || 'bez kategorie') + (x.pk ? ', ' + x.pk + '. z ' + x.zKat : ''))), c,
+            el('td', 'c d ' + barva, rozdil),
+            el('td', 'c', x.por + '. z ' + vse[x.rok].length),
+            el('td', 'c d' + (x.pk === 1 ? ' k1' : ''), x.pk ? x.pk + '. z ' + x.zKat : '–'), el('td', 'd', x.kat || '–'));
+        })));
+      karta.hidden = false;
+      karta.focus({preventScroll:true});
+      const y = id('vy').getBoundingClientRect().top; if(y < 0 || karta.getBoundingClientRect().top > innerHeight - 200) id('vy-p1').scrollIntoView({block:'start'});
+    };
+    kdo.addEventListener('input', nabidka);
+    kdo.addEventListener('keydown', e => { if(e.key === 'Enter'){ const b = seznam.querySelector('button'); if(b && !seznam.hidden && kdo.value.trim().length > 1) b.click(); } });
+
+    /* 2. Ročníky */
+    const volRok = id('vy-rok'), vRoce = id('vy-jmeno'), kat2 = id('vy-kat'), rad = [...id('vy-rad').children];
+    let kat = '', podle = 'cas', cele = false, ja = null;
+    volRok.append(...roky.map(r => { const o = el('option', '', 'Ročník ' + r); o.value = r; return o; }));
+    const kategorie = (kam, volby, vybrana, zmena) => kam.replaceChildren(...volby.map(([k, popis, n]) => {
+      const b = el('button', '', popis, n ? el('small', '', String(n)) : ''); b.type = 'button'; b.setAttribute('aria-pressed', k === vybrana); b.addEventListener('click', () => zmena(k)); return b;
+    }));
+    const vypisRok = () => {
+      const rok = +volRok.value, V = vse[rok], q = vRoce.value.trim();
+      const volby = D.kat.filter(k => k && V.some(b => b.kat === k)).map(k => [k, k, V.filter(b => b.kat === k).length]);
+      if(kat && !volby.some(v => v[0] === kat)) kat = '';
+      kategorie(kat2, [['', 'Všichni', V.length], ...volby], kat, k => { kat = k; cele = false; vypisRok(); const a = kat2.querySelector('[aria-pressed="true"]'); if(a) a.focus({preventScroll:true}); });
+      id('vy-rad').hidden = !!kat;
+      const pdf = id('vy-pdf'); pdf.href = 'vysledky/vysledky-' + rok + '.pdf'; pdf.textContent = 'Otevřít PDF ' + rok;
+      let R = V.filter(b => (!kat || b.kat === kat) && (!q || najdi(b.kdo, q)));
+      const skupiny = podle === 'kat' && !kat;
+      if(skupiny){ const p = b => b.kat ? D.kat.indexOf(b.kat) : 99; R = [...R].sort((a,b) => p(a) - p(b) || a.por - b.por); }
+      id('vy-stav').textContent = !R.length ? 'V roce ' + rok + ' jsme nikoho takového nenašli.' : (kat || (q ? 'Nalezeno' : 'V cíli')) + ': ' + R.length;
+      const prvni = V[0].cas, vKat = !!kat || skupiny, limit = !cele && !kat && !q && !ja && R.length > 25 ? 20 : R.length;
+      const radky = []; let min = null;
+      R.slice(0, limit).forEach(b => {
+        if(skupiny && b.kat !== min){ min = b.kat; const t = el('td', '', b.kat || 'Bez kategorie'); t.colSpan = 6; radky.push(el('tr', 'sk', t)); }
+        const p = vKat && b.pk ? b.pk : b.por, zt = b.cas - (vKat && b.pk ? V.find(x => x.kat === b.kat).cas : prvni);
+        radky.push(el('tr', (p < 4 ? 'v' : '') + (b.kdo === ja ? ' ja' : ''), el('td', 'p', p + '.'),
+          el('td', '', jmenoTl(b.kdo), el('small', '', [b.oddil, vKat ? 'celkově ' + b.por + '.' : b.kat].filter(Boolean).join(' · '))),
+          el('td', 'd', b.oddil), el('td', 'd' + (!vKat && b.pk === 1 ? ' k1' : ''), vKat ? b.por + '.' : b.kat ? b.kat + ', ' + b.pk + '.' : '–'),
+          el('td', 'c t', cas(b.cas)), el('td', 'c s d', zt ? '+' + cas(zt) : '')));
+      });
+      const kam = id('vy-tabulka');
+      kam.replaceChildren(...(R.length ? [tabulka([['Pořadí'], ['Jméno'], ['Oddíl','d'], [vKat ? 'Celkově' : 'Kategorie','d'], ['Čas','c'], ['Ztráta','c d']], radky)] : []));
+      if(limit < R.length){ const v = el('button', 'vy-vic', 'Zobrazit všech ' + R.length); v.type = 'button'; v.addEventListener('click', () => { cele = true; vypisRok(); }); kam.append(v); }
+    };
+    const ukazRok = (rok, p) => { volRok.value = rok; vRoce.value = ''; kat = ''; ja = p; podle = 'cas'; rad.forEach(x => x.setAttribute('aria-pressed', x.dataset.r === podle)); vypisRok(); zalozka(2); const r = id('vy-tabulka').querySelector('.ja'); if(r) r.scrollIntoView({block:'center'}); };
+    volRok.addEventListener('change', () => { ja = null; cele = false; vypisRok(); });
+    vRoce.addEventListener('input', vypisRok);
+    rad.forEach(b => b.addEventListener('click', () => { podle = b.dataset.r; cele = podle === 'kat'; rad.forEach(x => x.setAttribute('aria-pressed', x === b)); vypisRok(); }));
+
+    /* 3. Nejlepší časy a 4. Vítězové */
+    const vsichni = roky.flatMap(r => vse[r]);
+    const skup = [['m', 'Všichni muži'], ['z', 'Všechny ženy'], ...D.kat.filter(Boolean).map(k => [k, k])];
+    const patri = (b, k) => k === 'm' ? !b.zena : k === 'z' ? b.zena : b.kat === k;
+    const nazev = k => skup.find(s => s[0] === k)[1];
+    const casy = k => {
+      kategorie(id('vy-kat3'), skup, k, x => { casy(x); id('vy-kat3').querySelector('[aria-pressed="true"]').focus({preventScroll:true}); });
+      const nej = new Map(); vsichni.forEach(b => { if(patri(b, k)){ const a = nej.get(b.kdo); if(!a || b.cas < a.cas) nej.set(b.kdo, b); } });
+      const R = [...nej.values()].sort((a,b) => a.cas - b.cas || a.rok - b.rok).slice(0, 20);
+      id('vy-stav3').textContent = nazev(k) + ': ' + (R.length < 20 ? 'nejlepší časy' : '20 nejlepších časů') + ' od roku 1999. Každý běžec je v pořadí jednou, se svým nejlepším časem.';
+      id('vy-casy').replaceChildren(tabulka([['Pořadí'], ['Jméno'], ['Oddíl','d'], ['Rok','c'], ['Čas','c'], ['Ztráta','c d']], R.map(b => {
+        const p = R.findIndex(x => x.cas === b.cas) + 1;
+        return el('tr', p < 4 ? 'v' : '', el('td', 'p', p + '.'), el('td', '', jmenoTl(b.kdo), el('small', '', b.oddil)), el('td', 'd', b.oddil), el('td', 'c', String(b.rok)), el('td', 'c t', cas(b.cas)), el('td', 'c s d', b.cas > R[0].cas ? '+' + cas(b.cas - R[0].cas) : ''));
+      })));
+    };
+    const vitezove = k => {
+      kategorie(id('vy-kat4'), skup, k, x => { vitezove(x); id('vy-kat4').querySelector('[aria-pressed="true"]').focus({preventScroll:true}); });
+      const V = roky.map(r => vse[r].find(b => patri(b, k))).filter(Boolean);
+      const kolik = new Map(); V.forEach(b => kolik.set(b.kdo, [...(kolik.get(b.kdo) || []), b.rok]));
+      const poradi = [...kolik].sort((a,b) => b[1].length - a[1].length || b[1][0] - a[1][0]);
+      const starty = new Map(); vsichni.forEach(b => { if(patri(b, k)) starty.set(b.kdo, (starty.get(b.kdo) || new Set()).add(b.rok)); });
+      const top = [...starty].sort((a,b) => b[1].size - a[1].size || a[0].i - b[0].i).slice(0, 10);
+      id('vy-vyhry').replaceChildren(el('h3', '', 'Kolikrát vyhráli'), tabulka([['Jméno'], ['Roky','d'], ['Výhry','c']], poradi.map(([p, r]) => {
+        const l = [...r].reverse().join(', '); return el('tr', r.length > 1 ? 'v' : '', el('td', '', jmenoTl(p), el('small', '', l)), el('td', 'd s', l), el('td', 'c t', r.length + '×')); })));
+      const nadpis = el('h3', '', 'Nejvíc startů'); nadpis.style.marginTop = '34px';
+      id('vy-vyhry').append(nadpis, tabulka([['Jméno'], ['Starty','c']], top.map(([p, r]) => el('tr', '', el('td', '', jmenoTl(p)), el('td', 'c t', r.size + '×')))));
+      id('vy-vitezove').replaceChildren(el('h3', '', 'Vítězové rok po roce'), tabulka([['Rok'], ['Jméno'], ['Čas','c']], V.map(b => el('tr', '', el('td', '', String(b.rok)), el('td', '', jmenoTl(b.kdo)), el('td', 'c t', cas(b.cas))))));
+    };
+    nabidka(); vypisRok(); casy('m'); vitezove('m');
+    box.hidden = false;
+  });
 
   /* Postupné zobrazování */
   // Partneři podle ročníků: tlačítka se vytvoří z bloků .sponzori, výchozí je nejnovější rok

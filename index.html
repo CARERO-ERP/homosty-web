@@ -398,6 +398,11 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 .clock div+div{border-left:1px solid rgba(255,255,255,.12)}
 .clock b{display:block;font:900 italic clamp(34px,3.4vw,46px)/1 var(--head);font-variant-numeric:tabular-nums;color:var(--volt)}
 .clock span{font:700 10px/1 var(--body);letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.bib-kdy{margin-top:12px;text-align:center}
+.bib-kdy b{display:inline-block;padding:7px 14px;background:var(--volt);font:900 italic 21px/1 var(--head);text-transform:uppercase;letter-spacing:.3px;transform:skewX(-10deg)}
+.bib-hlaska{display:grid;align-items:center;min-height:56px;margin-top:9px;text-wrap:balance;font:800 italic 23px/1.12 var(--head);letter-spacing:.1px;color:var(--coal)}
+.bib-typ{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;font-size:12.5px;color:#5b6168}
+.bib-typ b{padding:6px 11px;background:var(--hot);color:var(--coal);font:900 italic 16px/1 var(--head);text-transform:uppercase;letter-spacing:.4px;transform:skewX(-10deg)}
 .bib-reg{margin-top:14px;font-size:14px;color:#3b4148}
 .bib-reg b{color:var(--hot)}
 .bib .bar{margin-top:8px;background:#e9ecef}
@@ -856,41 +861,43 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="h2-slash" aria-hidden="true"></div>
   <div class="h2-slash two" aria-hidden="true"></div>
-  <div class="h2-big" aria-hidden="true">XXXI</div>
+  <div class="h2-big" aria-hidden="true">XXXII</div>
 
   <div class="wrap h2-grid">
     <div class="h2-copy">
-      <div class="h2-tag"><b>31. ročník</b><span>Memoriál Milana Podešvy</span></div>
+      <div class="h2-tag"><b>32. ročník</b><span>Memoriál Milana Podešvy</span></div>
       <h1 class="h2-title">Běh<br><span class="outline">do vrchu</span></h1>
       <div class="h2-route">Mosty <span class="ar">➜</span> Skalka</div>
       <p class="h2-lead">Poslední kopec roku. Vyběhni z&nbsp;Mostů u&nbsp;Jablunkova až k&nbsp;horské chatě Skalka – nahoře čeká polévka a&nbsp;teplý čaj.</p>
       <div class="h2-cta">
         <a class="btn-s" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener"><span>Výsledky 2026</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn-s listina" href="#startovka"><span>Startovní listina</span></a>
+        <a class="btn-s listina" href="#startovka"><span>Startovka 2026</span></a>
         <a class="btn-s ghost" href="#program"><span>Program dne</span></a>
       </div>
       <div class="h2-stats">
-        <div class="st"><b>28.12.</b><span>Pondělí</span></div>
+        <div class="st"><b>28.12.</b><span>Úterý 2027</span></div>
         <div class="st"><b>10:00</b><span>Start</span></div>
-        <div class="st"><b>300&nbsp;Kč</b><span>Online do 23. 12.</span></div>
+        <div class="st"><b>17:46</b><span>Nejlepší čas</span></div>
         <div class="st"><b>10</b><span>Kategorií</span></div>
       </div>
     </div>
 
     <!-- Startovní číslo s odpočtem -->
-    <aside class="bib" aria-live="polite">
+    <aside class="bib">
       <i class="hole tl"></i><i class="hole tr"></i><i class="hole bl"></i><i class="hole br"></i>
-      <div class="bib-top"><span>Běh do vrchu</span><span>2026</span></div>
-      <div class="bib-no">XXXI</div>
+      <div class="bib-top"><span>Běh do vrchu</span><span>2027</span></div>
+      <div class="bib-no">XXXII</div>
       <div class="bib-sub">Mosty <span>➜</span> Skalka</div>
-      <p class="bib-label" id="count-title">Do startu zbývá</p>
+      <p class="bib-kdy"><b>Úterý 28. 12. 2027</b></p>
+      <p class="bib-label" id="count-title">Do dalšího startu zbývá</p>
       <div class="clock">
-        <div><b data-d>--</b><span>dní</span></div>
+        <div><b data-d>--</b><span data-dny>dní</span></div>
         <div><b data-h>--</b><span>hod</span></div>
         <div><b data-m>--</b><span>min</span></div>
         <div><b data-s>--</b><span>sek</span></div>
       </div>
-      <p class="bib-reg" id="reg-text">Online registrace končí 23. 12. 2026.</p>
+      <p class="bib-typ"><b id="hlaska-typ">Hláška týdne</b><span id="hlaska-kdy">každé pondělí nová</span></p>
+      <p class="bib-hlaska" id="hlaska"></p>
       <div class="bar"><i id="reg-bar"></i></div>
       <div class="bib-foot"><span class="code" aria-hidden="true"></span><span>Čip nos na hrudi</span></div>
     </aside>
@@ -905,8 +912,8 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 
   <div class="ticker" aria-hidden="true">
     <div>
-      <span>Běh do vrchu</span><i>✦</i><span>Mosty → Skalka</span><i>✦</i><span>28. 12. 2026</span><i>✦</i><span>Start 10:00</span><i>✦</i><span>Online 300 Kč</span><i>✦</i><span>Memoriál Milana Podešvy</span><i>✦</i>
-      <span>Běh do vrchu</span><i>✦</i><span>Mosty → Skalka</span><i>✦</i><span>28. 12. 2026</span><i>✦</i><span>Start 10:00</span><i>✦</i><span>Online 300 Kč</span><i>✦</i><span>Memoriál Milana Podešvy</span><i>✦</i>
+      <span>Běh do vrchu</span><i>✦</i><span>Mosty → Skalka</span><i>✦</i><span>28. 12. 2027</span><i>✦</i><span>Start 10:00</span><i>✦</i><span>Uvidíme se na startu</span><i>✦</i><span>Memoriál Milana Podešvy</span><i>✦</i>
+      <span>Běh do vrchu</span><i>✦</i><span>Mosty → Skalka</span><i>✦</i><span>28. 12. 2027</span><i>✦</i><span>Start 10:00</span><i>✦</i><span>Uvidíme se na startu</span><i>✦</i><span>Memoriál Milana Podešvy</span><i>✦</i>
     </div>
   </div>
 </section>
@@ -1444,7 +1451,7 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
   <div class="wrap">
     <span class="eyebrow" style="color:var(--sun)">XXXI. ročník je za námi</span>
     <h2 style="margin-top:14px">Uvidíme se <span class="hl">příště!</span></h2>
-    <p>Díky všem, kdo vyběhli na Skalku. Příště vezmi s sebou i kamaráda.</p>
+    <p>Díky všem, kdo vyběhli na Skalku. Další ročník běžíme v úterý 28.&nbsp;12.&nbsp;2027. Vezmi s sebou i kamaráda.</p>
     <div class="cta-row">
       <a class="btn big pulse" href="vysledky/vysledky-2026.pdf" target="_blank" rel="noopener">Výsledky 2026</a>
       <button class="btn big ghost" type="button" data-share>
@@ -1493,9 +1500,8 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
 
 <script>
 (function(){
-  const START = new Date('2026-12-28T10:00:00+01:00');
-  const REG_END = new Date('2026-12-23T23:59:59+01:00');
-  const REG_OPEN = new Date('2026-11-01T00:00:00+01:00'); // jen pro ukazatel průběhu
+  const START = new Date('2027-12-28T10:00:00+01:00');
+  const MINULE = new Date('2026-12-28T10:00:00+01:00'); // minulý závod, jen pro ukazatel průběhu
   const $ = s => document.querySelector(s);
   const pad = n => String(n).padStart(2,'0');
 
@@ -1507,27 +1513,86 @@ button.chip:focus-visible{outline:3px solid var(--night);outline-offset:3px}
     const now = new Date();
     let diff = Math.max(0, START - now);
     const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
-    set(els.d, pad(d)); set(els.h, pad(h)); set(els.m, pad(m)); set(els.s, pad(s));
-    if(diff===0){ $('#count-title').textContent = now - START < 3*36e5 ? 'Závod právě běží – drž palce!' : 'Děkujeme všem běžcům!'; }
-
-    const regText = $('#reg-text'), sub = $('#sticky-sub');
-    if(now < REG_END){
-      const left = Math.floor((REG_END - now)/864e5);
-      const kdy = left===0 ? 'dnes' : left===1 ? 'zítra' : 'za '+left+' '+dny(left);
-      regText.innerHTML = 'Zvýhodněná online registrace končí <b>'+kdy+'</b> (23.&nbsp;12.). Neodkládej to!';
-      sub.textContent = left===0 ? 'registrace končí dnes' : 'registrace končí '+kdy;
-      const p = Math.min(100, Math.max(4, (now-REG_OPEN)/(REG_END-REG_OPEN)*100));
-      $('#reg-bar').style.width = p+'%';
-    } else if(now < START){
-      regText.innerHTML = 'Online registrace skončila. Přihlásit se můžeš <b>na místě</b> 28.&nbsp;12. od 7:45 (400&nbsp;Kč).';
-      sub.textContent = 'přihláška na místě 400 Kč';
-      $('#reg-bar').style.width = '100%';
-    } else {
-      if(!regText.dataset.po){ regText.dataset.po = 1; regText.innerHTML = 'Výsledky 2026 už jsou tady. <a href="#vysledky" style="color:inherit;font-weight:700">Najdi svůj čas</a>'; }
-      $('#reg-bar').style.width = '100%';
-    }
+    set(els.d, String(d)); $('[data-dny]').textContent = dny(d); set(els.h, pad(h)); set(els.m, pad(m)); set(els.s, pad(s));
+    if(diff===0) $('#count-title').textContent = now - START < 3*36e5 ? 'Závod právě běží – drž palce!' : 'Děkujeme všem běžcům!';
+    $('#reg-bar').style.width = Math.min(100, Math.max(3, (now-MINULE)/(START-MINULE)*100))+'%';
   }
   tick(); setInterval(tick, 1000);
+
+
+  /* Hláška týdne: platí od uvedeného pondělí. Od 20. 12. je každý den jiná (hláška dne). */
+  const DENNE_OD = '2027-12-20';
+  const HLASKY = [
+    ['2026-12-28', 'Nohy ještě bolí? Výborně, to je první trénink na příští rok.'],
+    ['2027-01-04', 'Novoroční předsevzetí: být nahoře dřív, než vystydne polévka.'],
+    ['2027-01-11', 'Cukroví je snědené. Teď ho zbývá vyběhat.'],
+    ['2027-01-18', 'Na trénink je ještě dost času. To jsme říkali i loni.'],
+    ['2027-01-25', 'Běh za autobusem se taky počítá. Do kopce dvakrát.'],
+    ['2027-02-01', 'Únor bílý, výmluvy sílí.'],
+    ['2027-02-08', 'Kopec trénuje každý den. Co ty?'],
+    ['2027-02-15', 'Kdo maže, ten jede. Platí pro lyže, ne pro chleba se sádlem.'],
+    ['2027-02-22', 'Závodní váhu máme všichni. Jen každý v jiném závodě.'],
+    ['2027-03-01', 'Březen, za kamna vlezem. A trénink začne v dubnu.'],
+    ['2027-03-08', 'Sníh taje a výmluvy s ním.'],
+    ['2027-03-15', 'Skalka se přes zimu nezmenšila. Byli jsme to zkontrolovat.'],
+    ['2027-03-22', 'Vajíčka jsou samé bílkoviny. Čokoládová skoro taky.'],
+    ['2027-03-29', 'Kdo utekl před pomlázkou, má natrénováno.'],
+    ['2027-04-05', 'Duben, ještě tam budem. V prosinci už nahoře.'],
+    ['2027-04-12', 'Apríl skončil. Kopec je pořád opravdový.'],
+    ['2027-04-19', 'Běhej s úsměvem. Ostatní aspoň nepoznají, že už nemůžeš.'],
+    ['2027-04-26', 'Kdo nemá koště, musí nahoru po svých.'],
+    ['2027-05-03', 'Láska hory přenáší. Skalku prosíme nechat na místě.'],
+    ['2027-05-10', 'Výmluva „je moc zima“ právě vypršela.'],
+    ['2027-05-17', 'Nahoru je to trénink. Dolů je to odměna.'],
+    ['2027-05-24', 'Ranní běh má výhodu. Výmluvy ještě spí.'],
+    ['2027-05-31', 'Rychlost není všechno. Říká každý, koho předběhli.'],
+    ['2027-06-07', 'Nejtěžší je první krok. A potom těch pár tisíc dalších.'],
+    ['2027-06-14', 'Půlka roku je skoro pryč. Kopec je pořád celý.'],
+    ['2027-06-21', 'Nejdelší dny v roce. Výmluva „už je tma“ neplatí.'],
+    ['2027-06-28', 'Vysvědčení z kopce se rozdává až v prosinci.'],
+    ['2027-07-05', 'Prázdniny má škola. Kopec ne.'],
+    ['2027-07-12', 'Je ti vedro? Koncem prosince se ti po něm bude stýskat.'],
+    ['2027-07-19', 'Zmrzlina prý chladí svaly. Aspoň my to tvrdíme.'],
+    ['2027-07-26', 'Kdo leží u vody, trénuje regeneraci.'],
+    ['2027-08-02', 'Plavky sluší každému. Startovní číslo taky.'],
+    ['2027-08-09', 'Borůvky chutnají líp, když si pro ně doběhneš.'],
+    ['2027-08-16', 'Kopec v srpnu: pořád stejný, jen víc much.'],
+    ['2027-08-23', 'Nejlepší čas začít byl v lednu. Druhý nejlepší je dnes.'],
+    ['2027-08-30', 'Začíná škola. První domácí úkol: vyběhnout na Skalku.'],
+    ['2027-09-06', 'Houbaření do kopce se počítá jako trénink.'],
+    ['2027-09-13', 'Kdo při tréninku najde hřib, smí zastavit hodinky.'],
+    ['2027-09-20', 'Babí léto patří i dědům. Kategorie 60+ čeká.'],
+    ['2027-09-27', 'Listí padá. Forma snad ne.'],
+    ['2027-10-04', 'Nové boty za tebe kopec nevyběhnou. Ale vypadají rychle.'],
+    ['2027-10-11', 'Mlha má výhodu. Není vidět, kolik ještě zbývá.'],
+    ['2027-10-18', 'Nahoře čeká polévka. Sama dolů nepřijde.'],
+    ['2027-10-25', 'V neděli bude o hodinu víc na trénink. Nebo na spaní.'],
+    ['2027-11-01', 'Tma není výmluva. Proto někdo vymyslel čelovku.'],
+    ['2027-11-08', 'Martin přijíždí na koni. U nás se běží po svých.'],
+    ['2027-11-15', 'Svatomartinská husa se sama nevyběhá.'],
+    ['2027-11-22', 'Začít můžeš i příští týden. To říkáš od ledna.'],
+    ['2027-11-29', 'Kdo letos netrénoval, dostane uhlí. A pak kopec.'],
+    ['2027-12-06', 'Skalka pozná každý vanilkový rohlíček navíc.'],
+    ['2027-12-13', 'Pod stromeček si přej rychlé nohy. Boty už máš.'],
+    ['2027-12-20', 'Vánoční úklid se počítá jako posilování.'],
+    ['2027-12-21', 'Nejkratší dny v roce. Ideální na nejkratší trénink.'],
+    ['2027-12-22', 'Kapr už má natrénováno. Co ty?'],
+    ['2027-12-23', 'Bramborový salát je taky příprava na závod.'],
+    ['2027-12-24', 'Dnes se neběhá. Dnes se jí. Šťastné a veselé!'],
+    ['2027-12-25', 'Kdo dnes vstane od stolu, má splněno.'],
+    ['2027-12-26', 'Cukroví nech na potom. Nebo aspoň půlku.'],
+    ['2027-12-27', 'Teď už netrénuj. Teď se jen tvař sebejistě.'],
+    ['2027-12-28', 'Dnes platí jediná výmluva: že už jsi nahoře.']
+  ];
+  function ukazHlasku(){
+    const n = new Date(), dnes = n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+    const text = n >= START ? 'Kdo neběží, ten fandí.' : (HLASKY.filter(x => x[0] <= dnes).pop() || HLASKY[0])[1];
+    if($('#hlaska').textContent === text) return;
+    $('#hlaska').textContent = text;
+    $('#hlaska-typ').textContent = dnes >= DENNE_OD ? 'Hláška dne' : 'Hláška týdne';
+    $('#hlaska-kdy').textContent = dnes >= DENNE_OD ? 'každý den nová' : 'každé pondělí nová';
+  }
+  ukazHlasku(); setInterval(ukazHlasku, 60000);
 
   /* Hlavička a plovoucí tlačítko */
   const top = $('#top'), sticky = $('#sticky'), hero = $('#uvod');
